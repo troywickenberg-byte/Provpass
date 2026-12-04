@@ -1,4 +1,8 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* Studieplanen våren 2027 */
+.okc{color:var(--ok)} .lowc{color:var(--bad)} .warnline{color:var(--warn);font-weight:600}
+.plist .prow.done{opacity:.72} table.log tr.nu td{background:var(--hl-tint)}
+.todayplan .row{flex-wrap:wrap;gap:6px}
+</style>
 <title>Provpass HP</title>
 <meta name="description" content="Öva på högskoleprovet: gamla provpass, digital svarsblankett och snabbräkning.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -372,9 +376,9 @@ td.acts{white-space:nowrap;text-align:right}
 @media (max-width:700px){.hrcols{grid-template-columns:minmax(0,1fr)}}
 .catlist{display:grid;gap:6px;margin:0;padding:0;list-style:none}
 .catlist li{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-bottom:1px solid var(--line);padding:4px 0}
-.drill{max-width:640px;margin:26px auto 0;display:grid;gap:16px}
+.drill{max-width:640px;margin:26px auto 0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .drill-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.cardq{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:28px 22px;display:grid;gap:18px;justify-items:center;text-align:center}
+.cardq{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:28px 22px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;justify-items:center;text-align:center}
 .cardq .qtext{font-family:var(--f-display);font-size:clamp(28px,6vw,44px);font-weight:700;letter-spacing:-.01em;line-height:1.15;text-wrap:balance}
 .cardq .qtext.long{font-size:clamp(20px,4.4vw,28px)}
 .ansrow{display:flex;gap:8px;width:100%;max-width:440px}
@@ -691,7 +695,8 @@ body.inpass .tabs,body.inpass .mast,body.inpass .appfoot{display:none}
 .pres{min-width:54px;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
 .psub{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .psub button.chip{min-height:34px;padding:4px 12px}
-.lower .drop{margin-top:0}
+.lower .drop{margin-top:0;grid-template-columns:minmax(0,1fr)}
+.lower .drop > .row{grid-column:1;grid-row:auto}
 @media (max-width:860px){.hcols{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:700px){
   .hcta{flex:1 1 100%}
@@ -729,7 +734,7 @@ body.inpass .tabs,body.inpass .mast,body.inpass .appfoot{display:none}
 .cp.miss{background:var(--bad-tint);color:var(--bad)}
 .guessbox{display:grid;gap:6px;padding:8px 10px;border-radius:8px;background:var(--warn-tint);color:var(--warn);font-size:13px}
 .guessbox .btn{justify-self:start}
-.todayplan{display:grid;gap:12px}
+.todayplan{display:grid;gap:12px;padding:16px 18px}
 .todaytask{display:grid;gap:6px}
 .todaytask h4{margin:0;font-size:18px}
 .todaytask .row{gap:8px;flex-wrap:wrap}
@@ -1111,9 +1116,9 @@ cat('hr-sex','De sex svåra',[2,4], add=>{
   for (const [a,b] of [[7,8],[8,8],[7,7],[6,6],[6,7],[6,8]])
     add({id:`${a}*${b}`, kind:'num', q:`${a} · ${b}`, qf: a===b ? null : ()=> Math.random()<0.5 ? `${a} · ${b}` : `${b} · ${a}`, ans:a*b, show:String(a*b), ex:TIP[a+'*'+b]});
 }, 'hr');
-cat('hr-kvad','Kvadrater 2²–15²',[2.5,5], add=>{
-  for (let n=2;n<=15;n++){
-    const ex = n===15 ? 'Slutar på 5: 1 · 2 = 2, sätt 25 efter: 225.' : n>12 ? `${n}² = (10 + ${n-10})² = 100 + ${20*(n-10)} + ${(n-10)**2} = ${n*n}.` : `${n} · ${n} = ${n*n}.`;
+cat('hr-kvad','Kvadrater 2²–20²',[2.5,5], add=>{
+  for (let n=2;n<=20;n++){
+    const ex = n===15 ? 'Slutar på 5: 1 · 2 = 2, sätt 25 efter: 225.' : n===20 ? '2² = 4, sätt två nollor efter: 400.' : n>12 ? `${n}² = (10 + ${n-10})² = 100 + ${20*(n-10)} + ${(n-10)**2} = ${n*n}.` : `${n} · ${n} = ${n*n}.`;
     add({id:`sq${n}`, kind:'num', q:`${n}²`, ans:n*n, show:String(n*n), ex});
   }
 }, 'hr');
@@ -1465,6 +1470,54 @@ cat('hr-metod','Metodval: vilken väg?',[12,25], add=>{
   ['NOG','avgör bara om det går att räkna ut. Kolla om ett villkor bara är ett annat i ny form, och om en kvadrat ger två svar.'],
   ['Svarsalternativ','krånglig ekvation och få alternativ: pröva alternativen.'],
 ];
+
+// ----- Studieplanen våren 2027: mattekorten ska ligga i Huvudräkning -----
+// Kopior av kategorier i Snabbräkna med Claude (egna id:n, så att schemat för korten är separat).
+const cloneCat = (src, keep=()=>true) => add => { for (const k of CATS.find(c=>c.id===src).cards) if (keep(k)) add(Object.assign({}, k, {id:k.id.split(':').slice(1).join(':')})); };
+cat('hr-brak','Bråk ↔ decimal ↔ procent',[3,6], cloneCat('brak'), 'hr');
+cat('hr-potlag','Potenslagar',[5,10], cloneCat('potenslagar'), 'hr');
+cat('hr-p2','Tvåpotenser till 2¹⁰',[2.5,5], cloneCat('potenser', k=>/:(p2_|log2_)/.test(k.id)), 'hr');
+cat('hr-faktor','Förändringsfaktorer',[5,10], cloneCat('faktorer'), 'hr');
+// Bråkpotenser med nya tal varje gång, även negativ bas och negativ exponent
+cat('hr-bpot','Bråkpotenser (slumpade)',[6,12], add=>{
+  const frac = (p,q) => q===1 ? String(p) : `${p}/${q}`;
+  add({id:'gen', tpl:true, name:'Bråkpotens a^(p/q)', gen(){
+    const [b,k] = pickr([[2,2],[3,2],[4,2],[5,2],[6,2],[7,2],[8,2],[9,2],[10,2],[2,3],[3,3],[4,3],[5,3],[2,4],[3,4],[2,5]]);
+    const a = b**k, p = pickr(k===2 ? (b<=5 ? [1,3] : [1]) : k===3 && b<=4 ? [1,2] : [1]), neg = Math.random()<0.35, e = neg ? -p : p;
+    const val = b**p, ans = neg ? 1/val : val;
+    const root = k===2 ? `√${a} = ${b}` : `${k===3?'tredje':k===4?'fjärde':'femte'}roten ur ${a} är ${b}`;
+    return {kind:'num', q:`Förenkla ${a}^(${neg?M:''}${p}/${k})`, ans, show: neg ? frac(1,val) : String(val),
+      ex:`Ta roten först: ${root}. Sedan upphöjt till ${p}: ${b}${sup(p)} = ${val}.`+(neg ? ` Negativ exponent: vänd på det, 1/${val}.` : '')};
+  }});
+  add({id:'genneg', tpl:true, name:'Negativ bas', gen(){
+    const b = pickr([2,3,4,5]), n = pickr([2,3,4]), kind = pickr(['par','bar','root']);
+    if (kind==='root'){ const c = pickr([2,3]); return {kind:'num', q:`(${M}${c**3})^(1/3)`, ans:-c, show:`${M}${c}`, ex:`Tredjeroten ur ett negativt tal är negativ: (${M}${c})³ = ${M}${c**3}.`}; }
+    const v = kind==='par' ? (-b)**n : -(b**n);
+    return {kind:'num', q: kind==='par' ? `(${M}${b})${sup(n)}` : `${M}${b}${sup(n)}`, ans:v, show:v<0 ? M+Math.abs(v) : String(v),
+      ex: kind==='par' ? (n%2 ? 'Udda exponent behåller minustecknet.' : 'Jämn exponent ger positivt resultat.') : `Fällan: potensen beräknas först, sedan minustecknet. ${M}(${b}${sup(n)}) = ${M}${b**n}.`};
+  }});
+}, 'hr');
+// Formler: cirkel, cylinder, trapets, vinkelsumma, k-värde och Pythagoras-tripletter
+cat('hr-formel','Formler',[6,12], add=>{
+  for (const [id,q,e,vars,show,ex] of [
+    ['cirkA','Cirkelns area med radien r','πr^2',['r'],'πr²','A = πr².'],
+    ['cirkO','Cirkelns omkrets med radien r','2πr',['r'],'2πr','O = 2πr = πd.'],
+    ['cylV','Cylinderns volym (radie r, höjd h)','πr^2h',['r','h'],'πr²h','Basytan gånger höjden: πr² · h.'],
+    ['cylM','Cylinderns mantelarea (radie r, höjd h)','2πrh',['r','h'],'2πrh','Rulla ut manteln: en rektangel med sidorna 2πr och h.'],
+    ['trap','Trapetsens area (parallella sidor a och b, höjd h)','(a+b)h/2',['a','b','h'],'(a + b) · h / 2','Medelvärdet av de parallella sidorna gånger höjden.'],
+    ['tri','Triangelns area (bas b, höjd h)','bh/2',['b','h'],'b · h / 2','Halva rektangeln.'],
+    ['vsum','Vinkelsumma i en n-hörning (grader)','(n-2)*180',['n'],'(n − 2) · 180','Dela upp i n − 2 trianglar.'],
+  ]) add({id, kind:'expr', mode:'any', q, expr:e, vars, show, ex});
+  add({id:'kgen', tpl:true, name:'k-värde ur två punkter', gen(){
+    let x1,x2,y1,y2; do { x1=ri(-5,5); x2=ri(-5,6); y1=ri(-6,6); y2=ri(-6,8); } while (x1===x2 || (y2-y1)%(x2-x1)!==0 && Math.abs(x2-x1)>4);
+    const k = (y2-y1)/(x2-x1), g = gcd(y2-y1, x2-x1), s = (x2-x1)<0 ? -1 : 1, pn = s*(y2-y1)/g, qn = s*(x2-x1)/g;
+    const fmt = v => v<0 ? M+Math.abs(v) : String(v);
+    return {kind:'num', q:`k-värdet för linjen genom (${fmt(x1)}, ${fmt(y1)}) och (${fmt(x2)}, ${fmt(y2)})`, ans:k, show: qn===1 ? fmt(pn) : `${fmt(pn)}/${qn}`,
+      ex:`k = Δy / Δx = (${fmt(y2)} − ${y1<0?'('+fmt(y1)+')':y1}) / (${fmt(x2)} − ${x1<0?'('+fmt(x1)+')':x1}) = ${fmt(y2-y1)} / ${fmt(x2-x1)}.`};
+  }});
+  for (const [a,b,c] of [[3,4,5],[5,12,13],[8,15,17],[7,24,25],[6,8,10],[9,12,15]])
+    add({id:`py${a}-${b}`, kind:'num', q:`Kateter ${a} och ${b}. Hypotenusa?`, ans:c, show:String(c), ex:`${a}² + ${b}² = ${a*a+b*b} = ${c}².`});
+}, 'hr');
 
 // Egna kort: lärdomar från felloggen som du gör om till vändkort och betygsätter själv.
 // Korten byggs från S.state.own av syncOwn() när schemat har lästs in.
@@ -2287,7 +2340,7 @@ const store = {ref:null, timer:null, chain:Promise.resolve(),
   loadLocal(){ try{ const s=localStorage.getItem('provpass-hp-v2'); if(s) return Object.assign(blank(), JSON.parse(s)); }catch(e){} return null; },
   saveLocal(){ try{ localStorage.setItem('provpass-hp-v2', JSON.stringify(P)); }catch(e){} },
   async init(){
-    const local = this.loadLocal(); if (local) P = local;
+    const local = this.loadLocal(); if (local) P = local; planMigrate(); this.saveLocal();
     if (!window.claude?.use){ SR.attach(null, null); return; }
     try{
       const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
@@ -2296,7 +2349,7 @@ const store = {ref:null, timer:null, chain:Promise.resolve(),
       if (!db || !id) return;
       this.ref = db.doc('data/users/'+id+'/progress-v2');
       const snap = await Promise.race([this.ref.get(), new Promise((_,r)=>setTimeout(()=>r({code:'timeout'}),10000))]);
-      if (snap.exists) P = Object.assign(blank(), JSON.parse(JSON.stringify(snap.data())));
+      if (snap.exists){ P = Object.assign(blank(), JSON.parse(JSON.stringify(snap.data()))); if (P.planV!==1){ planMigrate(); this.save(); } }
       else if (local && (local.sessions.length || local.mistakes.length)) await this.ref.set(P);
       setStatus(true); this.saveLocal(); if (tab==='prov' && view==='home') render();
     }catch(e){ this.ref=null; SR.attach(null, null); setStatus(false, e && e.code==='timeout' ? 'Kontot svarar inte, sparar lokalt' : null); }
@@ -2583,20 +2636,23 @@ function itemsFor(test, secFilter){
 function startSession(items, label, extra={}){
   if (!items.length){ toast('Det finns inga uppgifter att öva på här.'); return; }
   const now = Date.now();
-  session = Object.assign({label, items, chosen:{}, times:{}, lock:{}, flag:{}, cur:0, start:now, last:now, deadline: now + TIME_LIMIT}, extra);
+  session = Object.assign({label, items, chosen:{}, times:{}, lock:{}, flag:{}, stuck:{}, cur:0, start:now, last:now, deadline: now + TIME_LIMIT}, extra);
   view='quiz'; render(); window.scrollTo(0,0);
   clearInterval(tick); tick = setInterval(onTick, 1000);
 }
 // tiden räknas inte vidare på en uppgift som redan är besvarad med "Visa svaret direkt"
 function accrue(){ const s=session, now=Date.now(); if (!s.lock?.[s.cur]) s.times[s.cur]=(s.times[s.cur]||0)+(now-s.last); s.last=now; }
 function goTo(i){ const s=session; if (i<0||i>=s.items.length||i===s.cur) return; accrue(); s.cur=i; cpReach(s); renderQuiz(); window.scrollTo({top:0}); }
-// Kontrollpunkter i ett helt kvantpass (rapporten): KVA klart vid 22 min och NOG vid 32 min.
+// Kontrollpunkter i ett helt pass. Kvant: KVA klart vid 22 min och NOG vid 32 min.
+// Verbal (studieplanen): ORD under 3 min, LÄS 22 min, MEK som en tid för hela delen (8 min), så att ELF får sina 22 minuter.
 // n = första uppgiften i nästa delprov; när du når den räknas delprovet före som klart.
-const CHECKPOINTS = [{n:23, at:22*60e3, done:'KVA', next:'NOG'}, {n:29, at:32*60e3, done:'NOG', next:'DTK'}];
+const CHECKPOINTS = {
+  k:[{n:23, at:22*60e3, done:'KVA', next:'NOG'}, {n:29, at:32*60e3, done:'NOG', next:'DTK'}],
+  v:[{n:11, at:3*60e3, done:'ORD', next:'LÄS'}, {n:21, at:25*60e3, done:'LÄS', next:'MEK'}, {n:31, at:33*60e3, done:'MEK', next:'ELF'}]};
 function cpReach(s){
   if (!s.cp) return;
   const it = s.items[s.cur], el_ = Date.now()-s.start;
-  for (const m of CHECKPOINTS) if (s.cp.reach[m.n]==null && it && it.n >= m.n) s.cp.reach[m.n] = el_;
+  for (const m of s.cp.list) if (s.cp.reach[m.n]==null && it && it.n >= m.n) s.cp.reach[m.n] = el_;
 }
 // status för en kontrollpunkt: ok (i tid), late (nådd efter tiden), miss (tiden har gått, inte nådd), wait
 function cpState(cp, m, elapsed){
@@ -2606,25 +2662,31 @@ function cpState(cp, m, elapsed){
 }
 function cpPanel(s){
   const elapsed = Date.now()-s.start;
-  return el('div',{class:'cpline','aria-label':'Kontrollpunkter'}, CHECKPOINTS.map(m=>{
+  return el('div',{class:'cpline','aria-label':'Kontrollpunkter'}, s.cp.list.map(m=>{
     const st = cpState(s.cp, m, elapsed), r = s.cp.reach[m.n];
     const txt = st==='ok' ? 'klart ✓ '+fmtTime(r) : st==='late' ? 'klart '+fmtTime(r) : st==='miss' ? 'gå vidare nu' : 'mål';
     return el('div',{class:'cp '+st}, el('span',{}, `${m.done} klart vid ${Math.round(m.at/60e3)}:00`), el('span',{class:'mono'}, txt));
   }));
 }
-// Gissa och markera efter dubbla riktmärket (rapporten). Inte vid "Visa svaret direkt", där du lär dig.
-const GUESS_AT = 2;
+// Fastnat: i XYZ efter 90 s (studieplanen), i KVA, NOG och DTK efter dubbla riktmärket. Inte i verbal (MEK har ingen tid per uppgift).
+// Före mars: markera och gå vidare utan att gissa. En sådan uppgift räknas aldrig som rätt och hamnar i felbanken som "tid".
+// Från 1 mars (simuleringen) får du gissa, men uppgiften hamnar ändå i felbanken.
+const GUESS_AT = 2, STUCK_XYZ = 90e3;
+const stuckAt = sec => sec==='XYZ' ? STUCK_XYZ : SEC[sec]?.part==='k' ? GUESS_AT*SEC[sec].pace*1000 : null;
 function overBudget(s, i=s.cur){
-  if (s.rt?.instant || s.lock?.[i] || s.chosen[i]) return false;
+  if (s.rt?.instant || s.lock?.[i] || s.chosen[i] || s.stuck?.[i]) return false;
+  const lim = stuckAt(s.items[i].sec); if (!lim) return false;
   const ms = (s.times[i]||0) + (i===s.cur ? Date.now()-s.last : 0);
-  return ms >= GUESS_AT*SEC[s.items[i].sec].pace*1000;
+  return ms >= lim;
 }
+function markStuck(s){ (s.flag ||= {})[s.cur] = true; (s.stuck ||= {})[s.cur] = true; if (s.cur < s.items.length-1) goTo(s.cur+1); else renderSide(); }
 function guessBox(s){
-  const it = s.items[s.cur], pace = SEC[it.sec].pace*1000;
+  const it = s.items[s.cur], g = guessPhase();
   return el('div',{class:'guessbox',role:'status'},
-    el('strong',{}, `Du har lagt dubbla riktmärket (${fmtTime(GUESS_AT*pace)}).`),
-    el('span',{}, 'Gissa på det alternativ som verkar rimligast, markera uppgiften och gå vidare. Ett fel svar kostar inget.'),
-    s.cur < s.items.length-1 ? el('button',{class:'btn small',type:'button',onclick:()=>{ (s.flag ||= {})[s.cur] = true; goTo(s.cur+1); }}, 'Markera och gå vidare') : null);
+    el('strong',{}, `Du har lagt ${fmtTime(stuckAt(it.sec))} på uppgiften.`),
+    el('span',{}, g ? 'Gissa på det rimligaste alternativet, markera och gå vidare. Uppgiften hamnar i felbanken som "tid" även om gissningen blir rätt.'
+      : 'Markera uppgiften och gå vidare utan att gissa. Den räknas inte som rätt och hamnar i felbanken som "tid", så att du gör om den senare.'),
+    el('button',{class:'btn small',type:'button',onclick:()=>markStuck(s)}, s.cur < s.items.length-1 ? 'Markera och gå vidare' : 'Markera'));
 }
 function pick(L){
   const s=session;
@@ -2646,9 +2708,9 @@ function onTick(){
   // kontrollpunkt passerad utan att nästa delprov är nått: säg till en gång
   if (s.cp){
     const elapsed = Date.now()-s.start;
-    for (const m of CHECKPOINTS) if (!s.cp.warned[m.n] && cpState(s.cp, m, elapsed)==='miss'){
+    for (const m of s.cp.list) if (!s.cp.warned[m.n] && cpState(s.cp, m, elapsed)==='miss'){
       s.cp.warned[m.n] = true;
-      toast(`${Math.round(m.at/60e3)} minuter: ${m.done} borde vara klart. Gissa på resten av ${m.done}, markera och gå till ${m.next}.`);
+      toast(`${Math.round(m.at/60e3)} minuter: ${m.done} borde vara klart. `+(guessPhase() ? `Gissa på resten av ${m.done}, markera och gå till ${m.next}.` : `Gå vidare till ${m.next}. Det du inte hann hamnar i felbanken.`));
       renderSide();
     }
   }
@@ -2662,24 +2724,32 @@ function submit(){
   const rows = s.items.map((it,i)=>{
     const chosen = s.chosen[i] || null, ms = s.times[i] || 0, pace = SEC[it.sec].pace*1000;
     const status = !it.answer ? 'nofacit' : !chosen ? 'blank' : chosen===it.answer ? 'ok' : 'bad';
+    const stuck = !!s.stuck?.[i] && status!=='nofacit';
     let tag = null;
-    if (status==='bad' || status==='blank') tag = ms < 3000 && status==='blank' ? 'skipped' : ms < 0.5*pace ? 'fast' : ms > 1.5*pace ? 'slow' : 'norm';
-    return Object.assign({}, it, {chosen, ms, status, tag, pace});
+    // MEK har ingen tid per uppgift, så där sätts inga snabba eller långsamma fel
+    if (status==='bad' || status==='blank') tag = ms < 3000 && status==='blank' ? 'skipped' : it.sec==='MEK' ? 'norm' : ms < 0.5*pace ? 'fast' : ms > 1.5*pace ? 'slow' : 'norm';
+    if (stuck) tag = 'stuck';
+    // rätt men mer än 1,5 × tidsbudgeten loggas också i felloggen (studieplanen)
+    const slowOk = status==='ok' && !stuck && it.sec!=='MEK' && ms > SLOW*pace;
+    return Object.assign({}, it, {chosen, ms, status, tag, pace, stuck, slowOk});
   });
   const graded = rows.filter(r=>r.status!=='nofacit');
-  const correct = graded.filter(r=>r.status==='ok').length;
+  // rätt = rätt utan att ha fastnat; med gissningar = alla rätta svar (som på provet)
+  const correct = graded.filter(r=>r.status==='ok' && !r.stuck).length, correctG = graded.filter(r=>r.status==='ok').length;
   const used = s.rt ? Date.now()-s.start : Math.min(TIME_LIMIT, Date.now()-s.start);
   { const now = Date.now(); for (const r of graded) logTask(r, now); }
   // spara statistik, pass och alla felsvar
   const bySec = {};
   for (const r of graded){
     const st = P.stats[r.sec] || (P.stats[r.sec] = {n:0,c:0,ms:0,fast:0,slow:0});
-    st.n++; if (r.status==='ok') st.c++; st.ms += r.ms;
+    st.n++; if (r.status==='ok' && !r.stuck) st.c++; st.ms += r.ms;
     if (r.tag==='fast') st.fast=(st.fast||0)+1; if (r.tag==='slow') st.slow=(st.slow||0)+1;
-    const b = bySec[r.sec] || (bySec[r.sec] = {n:0,c:0}); b.n++; if (r.status==='ok') b.c++;
+    const b = bySec[r.sec] || (bySec[r.sec] = {n:0,c:0}); b.n++; if (r.status==='ok' && !r.stuck) b.c++;
     const key = r.tk+'|'+r.n, at = P.mistakes.findIndex(m=>m.key===key);
-    if (r.status==='bad' || r.status==='blank'){
-      const rec = {key, tk:r.tk, n:r.n, sec:r.sec, chosen:r.chosen, answer:r.answer, ms:r.ms, tag:r.tag, d:new Date().toISOString(), fixed:false, times:(at>=0?(P.mistakes[at].times||1)+1:1), ex: at>=0 ? P.mistakes[at].ex : null, ftype: at>=0 ? P.mistakes[at].ftype : null, what: at>=0 ? P.mistakes[at].what : '', lesson: at>=0 ? P.mistakes[at].lesson : ''};
+    if (r.status==='bad' || r.status==='blank' || r.stuck || r.slowOk){
+      const prev = at>=0 ? P.mistakes[at] : null;
+      const rec = {key, tk:r.tk, n:r.n, sec:r.sec, chosen:r.chosen, answer:r.answer, ms:r.ms, tag:r.slowOk ? 'slow' : r.tag, d:new Date().toISOString(), fixed:false, times:(prev?(prev.times||1)+1:1), ex: prev ? prev.ex : null,
+        ftype: prev?.ftype || (r.stuck ? 'Tid' : null), what: prev ? prev.what : '', lesson: prev ? prev.lesson : '', stuck:r.stuck||undefined, slowOk:r.slowOk||undefined};
       if (at>=0) P.mistakes.splice(at,1);
       P.mistakes.unshift(rec);
     } else if (r.status==='ok' && at>=0){
@@ -2700,11 +2770,14 @@ function submit(){
     const tt = provTotals();   // räknas före unshift, så att passet inte räknas två gånger
     tt.ms += used;
     if (s.tk && !s.sec){ tt.full++; if (!tt.passes.includes(s.tk)) tt.passes.push(s.tk); } else tt.sec++;
-    P.sessions.unshift({d:new Date().toISOString(), label:s.label, tk:s.tk||null, sec:s.sec||null, n:graded.length, c:correct, ms:used, bySec});
+    const kind = s.tk ? (LIB.tests[s.tk]?.kind || null) : null;
+    P.sessions.unshift({d:new Date().toISOString(), label:s.label, tk:s.tk||null, sec:s.sec||null, kind, n:graded.length, c:correct, cg:correctG, ms:used, bySec});
+    // baslinje (studieplanen): första hela kvant- och verbalpasset från 20 november
+    if (s.tk && !s.sec && kind && isoDay() >= '2026-11-20' && !(P.baseline||{})[kind]) (P.baseline ||= {})[kind] = {d:new Date().toISOString(), tk:s.tk, c:correctG, n:graded.length};
   }
   P.sessions = P.sessions.slice(0,60);
   store.save();
-  result = {label:s.label, rows, correct, graded:graded.length, used, plan: s.deadline - s.start, rt: s.rt||null, nofacit: rows.filter(r=>r.status==='nofacit'), cp: s.cp ? Object.assign({}, s.cp.reach) : null, flagged: Object.keys(s.flag||{}).filter(i=>s.flag[i]).length};
+  result = {label:s.label, rows, correct, correctG, stuck: graded.filter(r=>r.stuck).length, graded:graded.length, used, plan: s.deadline - s.start, rt: s.rt||null, nofacit: rows.filter(r=>r.status==='nofacit'), cp: s.cp ? Object.assign({}, s.cp.reach) : null, cpList: s.cp ? s.cp.list : null, flagged: Object.keys(s.flag||{}).filter(i=>s.flag[i]).length};
   if (s.cp && P.sessions[0] && P.sessions[0].tk===s.tk && !P.sessions[0].sec){ P.sessions[0].cp = result.cp; store.save(); }
   session = null; view='result'; render(); window.scrollTo(0,0);
   autoExplain();
@@ -2719,9 +2792,11 @@ function analyse(rows){
   if (!wrong.length) out.push('Inga fel i det här passet. Bra jobbat!');
   if (fast.length) out.push(`${fast.length} fel gjordes på mindre än halva riktmärkestiden (${fast.map(r=>r.sec+' '+r.n).join(', ')}). Där finns risk för slarvfel: läs frågan en gång till och kontrollera svaret innan du går vidare.`);
   if (slow.length) out.push(`${slow.length} fel tog mer än 1,5 gånger riktmärket (${slow.map(r=>r.sec+' '+r.n).join(', ')}). Där finns risk för en kunskapslucka: repetera grunderna för de här uppgiftstyperna.`);
-  if (skipped.length) out.push(`${skipped.length} ${skipped.length===1?'uppgift lämnades obesvarad':'uppgifter lämnades obesvarade'} utan att du hann titta på dem. Det blir inget minusavdrag för fel svar, så gissa hellre än att lämna tomt.`);
+  if (skipped.length) out.push(`${skipped.length} ${skipped.length===1?'uppgift lämnades obesvarad':'uppgifter lämnades obesvarade'} utan att du hann titta på dem.`+(guessPhase() ? ' Det blir inget minusavdrag för fel svar, så gissa hellre än att lämna tomt.' : ' I träningen är det bättre att markera än att gissa. På provet svarar du på allt.'));
+  const stuck = rows.filter(r=>r.stuck);
+  if (stuck.length) out.push(`${stuck.length} ${stuck.length===1?'uppgift':'uppgifter'} markerade du när du fastnat (${stuck.map(r=>r.sec+' '+r.n).join(', ')}). De räknas inte som rätt och ligger i felbanken som "tid".`);
   const bySec = {};
-  for (const r of rows.filter(r=>r.status!=='nofacit')){ const b = bySec[r.sec] || (bySec[r.sec]={sec:r.sec,n:0,c:0,ms:0,fast:0,slow:0,pace:r.pace}); b.n++; b.ms+=r.ms; if (r.status==='ok') b.c++; if (r.tag==='fast') b.fast++; if (r.tag==='slow') b.slow++; }
+  for (const r of rows.filter(r=>r.status!=='nofacit')){ const b = bySec[r.sec] || (bySec[r.sec]={sec:r.sec,n:0,c:0,ms:0,fast:0,slow:0,pace:r.pace}); b.n++; b.ms+=r.ms; if (r.status==='ok' && !r.stuck) b.c++; if (r.tag==='fast') b.fast++; if (r.tag==='slow') b.slow++; }
   const secs = Object.values(bySec);
   const worst = secs.filter(b=>b.n>=3).sort((a,b)=>a.c/a.n-b.c/b.n)[0];
   if (worst && worst.c < worst.n) out.push(`Svagast i det här passet: ${worst.sec} (${worst.c} av ${worst.n} rätt).`);
@@ -2737,7 +2812,7 @@ function analyse(rows){
   }
   return {out, secs};
 }
-const TAGTXT = {fast:'Snabbt fel · risk för slarv', slow:'Långsamt fel · risk för lucka', norm:'Normal tid', skipped:'Ej besvarad'};
+const TAGTXT = {fast:'Snabbt fel · risk för slarv', slow:'Långsamt fel · risk för lucka', norm:'Normal tid', skipped:'Ej besvarad', stuck:'Fastnade · räknas inte som rätt'};
 
 // ---------- Vyer ----------
 // Fyra flikar: prov = Gamla prov, rt = Riktad träning, hr = Huvudräkning (kortleken), fr = Framsteg
@@ -2782,16 +2857,48 @@ function provTotals(){
   return P.totals;
 }
 // ---------- Framsteg: mål, helprov, delprovslogg och fellogg (som Excel-trackern) ----------
-const FTYPES = ['Kunskapslucka','Fel metod','Slarvfel','Missförstod frågan','Tidsbrist/gissning'];
-// Vad du gör åt felet, beroende på feltyp (rapporten "Matteinlärning för högskoleprovet")
+// Orsaker per delprov enligt studieplanen
+const FT_K = ['Begrepp','Fel metod','Slarv','Felläst','Tid'];
+const FT_LAS = ['Ostött','För absolut','Rätt detalj, fel helhet','Läste fel fråga'];
+const FT_MEK = ['Okänt ord','Missat sambandsord','Stilnivå','Halvrätt par'];
+const FT_ORD = ['Okänt ord','Slarv','Tid'];
+const ftypesFor = sec => SEC[sec]?.part==='k' ? FT_K : sec==='MEK' ? FT_MEK : sec==='ORD' ? FT_ORD : FT_LAS;
+const BELAGG = 'Beläggskontroll: peka ut raden i texten som bevisar svaret innan du väljer.';
+// Åtgärd per orsak
 const FTACTION = {
-  'Kunskapslucka':'Gå igenom ämnet med ett löst exempel, gör sedan 4–6 liknande uppgifter och till sist 3 utan hjälp.',
-  'Fel metod':'Skriv under Lärdom vilken signal i uppgiften som visar rätt metod, till exempel "x² mot x → testa 0 < x < 1".',
-  'Slarvfel':'Skriv en kontrollregel under Lärdom, till exempel "räkna om sista steget" eller "kolla tecknet".',
-  'Missförstod frågan':'Skriv en läsregel under Lärdom, till exempel "vad efterfrågas: x − y eller x?" eller "per dag eller per vecka?".',
-  'Tidsbrist/gissning':'Träna uppgiftstypen med tid. På provet: gissa och markera uppgiften när du har lagt dubbla riktmärket på den. Fel svar kostar inget.',
+  'Begrepp':'Genomgång: läs ett löst exempel (förklaringen eller Matteboken), gör liknande uppgifter och till sist tre utan hjälp.',
+  'Fel metod':'Gör ett nytt metodvalskort: skriv signalen i uppgiften som visar rätt första steg under Insikt, till exempel "KVA med x² mot x → testa 0, negativt tal, 0 < x < 1".',
+  'Slarv':'Skriv en kontrollregel under Insikt, till exempel "räkna om sista steget" eller "kolla tecknet".',
+  'Felläst':'Skriv en kontrollregel under Insikt, till exempel "vad efterfrågas: x − y eller x?" eller "per dag eller per vecka?".',
+  'Tid':'Träna uppgiftstypen på tid. Fastnar du: markera och gå vidare (XYZ efter 90 s).',
+  'Ostött':BELAGG, 'För absolut':BELAGG+' Se upp med ord som alltid, aldrig och enbart.', 'Rätt detalj, fel helhet':BELAGG+' Fråga dig om svaret gäller hela texten.', 'Läste fel fråga':BELAGG+' Läs frågan en gång till innan du svarar.',
+  'Okänt ord':'Lägg in ordet i ordappen.',
+  'Missat sambandsord':'Läs långsammare vid signalorden (men, därför, trots att, dessutom).',
+  'Stilnivå':'Läs meningen med ditt ord: passar det tonen, vardaglig eller formell?',
+  'Halvrätt par':'Kolla båda luckorna innan du väljer.',
 };
-const suggestFtype = tag => tag==='fast' ? 'Slarvfel' : tag==='skipped' ? 'Tidsbrist/gissning' : tag==='slow' ? 'Kunskapslucka' : null;
+// Gamla feltyper får nya namn (en gång, se planMigrate)
+const OLD_FT = {k:{'Kunskapslucka':'Begrepp','Slarvfel':'Slarv','Missförstod frågan':'Felläst','Tidsbrist/gissning':'Tid','Fel metod':'Fel metod'},
+  'LÄS':{'Missförstod frågan':'Läste fel fråga'}, ELF:{'Missförstod frågan':'Läste fel fråga'}, MEK:{'Kunskapslucka':'Okänt ord'},
+  ORD:{'Kunskapslucka':'Okänt ord','Slarvfel':'Slarv','Tidsbrist/gissning':'Tid'}};
+function migrateFtype(m){
+  if (!m.ftype || ftypesFor(m.sec).includes(m.ftype)) return;
+  const nw = (OLD_FT[SEC[m.sec]?.part==='k' ? 'k' : m.sec] || {})[m.ftype];
+  if (!nw) m.ftypeOld = m.ftype;
+  m.ftype = nw || null;
+}
+const suggestFtype = rec => { if (rec.stuck) return 'Tid';
+  if (SEC[rec.sec]?.part==='k') return rec.slowOk ? 'Tid' : rec.tag==='fast' ? 'Slarv' : rec.tag==='skipped' ? 'Tid' : rec.tag==='slow' ? 'Begrepp' : null;
+  return rec.sec==='ORD' && rec.tag==='skipped' ? 'Tid' : null; };
+// En gång efter inläsning: provdatum, mål, reservationer och nya orsaker
+function planMigrate(){
+  if (P.planV===1) return;
+  P.plan ||= {}; P.plan.goal ||= '1.7';
+  P.examDate = PLAN_EXAM;
+  for (const tk of Object.keys(P.reserved||{})) if (testYear(tk) >= 2023 && P.reserved[tk]===true) delete P.reserved[tk];
+  for (const m of [...(P.mistakes||[]), ...(P.errs||[])]) migrateFtype(m);
+  P.planV = 1;
+}
 const SECN = {ORD:10, 'LÄS':10, MEK:10, ELF:10, XYZ:12, KVA:10, NOG:6, DTK:12};
 const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 // delprovsloggen saknar gräns; första gången fylls den på med de pass som redan finns i historiken
@@ -2807,16 +2914,19 @@ function delprovRows(){
 // Feltyp + "vad gick fel" + "lärdom" för ett fel (rec = sparat fel i P.mistakes eller en egen rad i P.errs)
 function errEditor(rec, onChange){
   const save = () => { store.save(); onChange && onChange(); };
-  const sug = !rec.ftype ? suggestFtype(rec.tag) : null;
-  const sel = el('select',{class:'ftsel','aria-label':'Feltyp',onchange:e=>{ rec.ftype = e.target.value || null; save(); }},
-    el('option',{value:'',selected:!rec.ftype}, 'Välj feltyp…'), FTYPES.map(f=>el('option',{value:f,selected:rec.ftype===f}, f)));
+  const sug = !rec.ftype ? suggestFtype(rec) : null;
+  const sel = el('select',{class:'ftsel','aria-label':'Orsak',onchange:e=>{ rec.ftype = e.target.value || null; save(); }},
+    el('option',{value:'',selected:!rec.ftype}, 'Välj orsak…'), ftypesFor(rec.sec).map(f=>el('option',{value:f,selected:rec.ftype===f}, f)));
+  const t = rec.key ? tasks()[rec.key] : null;
   const notes = el('div',{class:'errnotes',hidden:!(rec.what||rec.lesson)},
     el('label',{}, 'Vad gick fel', el('textarea',{rows:2,onchange:e=>{ rec.what = e.target.value.trim(); save(); }}, rec.what||'')),
-    el('label',{}, 'Lärdom / regel att komma ihåg', el('textarea',{rows:2,onchange:e=>{ rec.lesson = e.target.value.trim(); save(); }}, rec.lesson||'')));
+    el('label',{}, 'Insikt / regel att komma ihåg', el('textarea',{rows:2,onchange:e=>{ rec.lesson = e.target.value.trim(); save(); }}, rec.lesson||'')));
   return el('div',{class:'errlog'},
     el('div',{class:'row'},
       el('span',{class:'label'},'Fellogg'), sel,
-      !rec.ftype ? el('span',{class:'tag unclass'}, 'Ej klassad') : null,
+      !rec.ftype ? el('span',{class:'tag unclass'}, 'Ej klassad'+(rec.ftypeOld ? ' (tidigare: '+rec.ftypeOld+')' : '')) : null,
+      rec.slowOk ? el('span',{class:'tag slow'}, 'Rätt men långsamt') : rec.stuck ? el('span',{class:'tag slow'}, 'Fastnade') : null,
+      t && needsWork(t) ? el('span',{class:'note'}, 'Nästa omförsök: '+(taskDue(t) <= Date.now() ? 'idag' : fmtDay(taskDue(t)))) : null,
       sug ? el('button',{class:'link',type:'button',onclick:()=>{ rec.ftype = sug; save(); }}, `Förslag: ${sug}`) : null,
       el('button',{class:'link',type:'button','aria-expanded':notes.hidden?'false':'true',onclick:e=>{ notes.hidden=!notes.hidden; e.currentTarget.setAttribute('aria-expanded', notes.hidden?'false':'true'); }}, 'Anteckningar')),
     rec.ftype && FTACTION[rec.ftype] ? el('p',{class:'ftact'}, el('strong',{}, 'Gör så här: '), FTACTION[rec.ftype]) : null,
@@ -2879,75 +2989,296 @@ function daysLeft(){
   const d = new Date(P.examDate+'T08:00:00'); if (isNaN(d)) return null;
   return Math.ceil((d - new Date())/86400000);
 }
-// ================= Idag: rapportens veckoplan, anpassad efter veckorna kvar =================
+// ================= Studieplan våren 2027: faser, nivåer och veckomall =================
 const WDAY = ['Sön','Mån','Tis','Ons','Tor','Fre','Lör'];
-function planPhase(dl){
-  if (dl==null || dl<0) return {id:'plan', name:'Veckoplanen', note:'Ange provdatum ovan, så anpassas planen efter hur många veckor som är kvar.'};
-  if (dl<=7) return {id:'last', name:'Sista veckan', note:'Inga nya ämnen. Korta pass, felbanken en sista gång och sömn före provet.'};
-  if (dl<=21) return {id:'end', name:'Slutfasen, sista tre veckorna', note:'Två fulla pass i veckan, och minst en gång två pass i följd för att träna uthålligheten. Appens intervall är nu bara några dagar.'};
-  if (dl<=56) return {id:'plan', name:'Huvudfasen, 8–3 veckor kvar', note:'Veckoplanen gäller rakt av.'};
-  return {id:'base', name:'Grundfasen, mer än 8 veckor kvar', note:'Lägg mer tid på genomgång av svaga ämnen på tisdagar och söndagar, och repetera glömda grunder. Appens intervall får växa till 1–2 veckor.'};
+const WDAYL = ['Söndag','Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag'];
+const PLAN_EXAM = '2027-04-10';
+const PHASES = [
+  {id:'grund', nr:1, name:'Grund', from:'2026-11-20', to:'2026-12-20', level:3, years:[2012,2018],
+    note:'XYZ-grunder ett ämne i taget. Fullt kvantpass varannan onsdag, XYZ 60 minuter de andra. Pass från 2012–2018.'},
+  {id:'jul', nr:2, name:'Jul', from:'2026-12-21', to:'2027-01-06', level:1, years:null,
+    note:'Håll korten och felbanken igång. Inget nytt.'},
+  {id:'riktad', nr:3, name:'Riktad träning', from:'2027-01-07', to:'2027-02-28', level:3, years:[2018,2022],
+    note:'Kvantpass varje onsdag och verbalpass varannan helg. Veckans två ämnen (väljs på lördagen) styr XYZ-passen. Pass från 2018–2022.'},
+  {id:'sim', nr:4, name:'Simulering', from:'2027-03-01', to:'2027-04-04', level:4, years:[2023,2026],
+    note:'De nyaste passen (2023–2026). Minst tre gånger två pass i följd och en hel provdag en helg i mars. Nu får du gissa när du fastnar.'},
+  {id:'ned', nr:5, name:'Nedtrappning', from:'2027-04-05', to:'2027-04-09', level:1, years:null,
+    note:'Bara felbanken och korten. Inga nya pass de tre sista dagarna. Sömn före provet.'},
+];
+const LEVELS = {1:'Minimum', 2:'Normal', 3:'Full', 4:'Extra'};
+const shortDate = day => new Date(day+'T12:00:00').toLocaleDateString('sv-SE',{day:'numeric',month:'short'});
+function phaseOn(day){
+  if (day < PHASES[0].from) return PHASES[0];
+  return PHASES.find(p=>day>=p.from && day<=p.to) || null;   // null = provdagen eller senare
 }
-// Nästa hela kvantpass: ett reserverat (sparat för simulering) som inte är gjort, annars det nyaste ogjorda, annars det du gjort minst
-function nextFullPass(){
-  const ks = testsSorted().filter(t=>t.kind==='k' && t.facit);
+const curPhase = () => phaseOn(isoDay());
+const guessPhase = () => isoDay() >= '2027-03-01';
+const monOf = day => { const x = new Date(day+'T12:00:00'); x.setDate(x.getDate()-((x.getDay()+6)%7)); return localDay(x); };
+const addDays = (day, n) => { const x = new Date(day+'T12:00:00'); x.setDate(x.getDate()+n); return localDay(x); };
+const weeksBetween = (a, b) => Math.round((new Date(monOf(b)+'T12:00:00') - new Date(monOf(a)+'T12:00:00'))/(7*86400000));
+const testYear = tk => +String(tk).slice(0,4);
+// pass från fasens årgångar väljs i första hand
+const inPhaseYears = tk => { const ph = curPhase(); return !ph?.years || (testYear(tk)>=ph.years[0] && testYear(tk)<=ph.years[1]); };
+const phaseFirst = list => [...list.filter(i=>inPhaseYears(i.tk||i.key)), ...list.filter(i=>!inPhaseYears(i.tk||i.key))];
+
+// Nivån sätts av fasen. Den kan sänkas för en enda vecka och går sedan tillbaka av sig själv.
+function weekLevel(day=isoDay()){
+  const ph = phaseOn(day); if (!ph) return 1;
+  const o = P.plan?.lower;
+  return o && o.week===monOf(day) && o.level < ph.level ? o.level : ph.level;
+}
+function setWeekLevel(l){
+  const ph = curPhase(); if (!ph) return;
+  P.plan ||= {};
+  P.plan.lower = l >= ph.level ? null : {week:monOf(isoDay()), level:l};
+  store.save(); render();
+}
+
+// XYZ-ämnen i grundfasen, i planens ordning
+const GRUND_TOPICS = [
+  {name:'Ekvationer och förenkling', codes:['ekv','alg']},
+  {name:'Potenser och rötter', codes:['pot']},
+  {name:'Bråk och procent', codes:['brak','proc']},
+  {name:'Räta linjen och geometri', codes:['linje','vinkel','area','pyth']},
+  {name:'Sannolikhet och medelvärde', codes:['sann','stat']},
+];
+// vecka 0 = 23–29 nov (och helgen innan). Sista grundveckan delas: räta linjen och geometri på måndag, sannolikhet på torsdag.
+function grundTopic(day, dow){
+  const w = Math.max(0, weeksBetween('2026-11-23', day));
+  if (w >= 3) return (dow===4 || dow===5 || dow===6 || dow===0) ? GRUND_TOPICS[4] : GRUND_TOPICS[3];
+  return GRUND_TOPICS[w];
+}
+// Veckans ämnen: i grundfasen planens ordning, därefter de två du valde på lördagen (annars de svagaste)
+function weekTopics(day, dow){
+  const ph = phaseOn(day);
+  if (!ph) return [];
+  if (ph.id==='grund') return [grundTopic(day, dow)];
+  const chosen = (P.plan?.topics||{})[monOf(day)];
+  const codes = chosen?.length ? chosen : weakTopics(2).list.map(b=>b.code);
+  return codes.filter(Boolean).map(c=>({name:topicName(c), codes:[c]}));
+}
+
+// Nästa hela pass av ett slag (k = kvant, v = verbal): fasens årgångar först, ogjorda före gjorda
+function nextFullPass(kind='k'){
+  const ks = testsSorted().filter(t=>t.kind===kind && t.facit && !isReserved(t.key));
   if (!ks.length) return null;
   const times = t => P.sessions.filter(x=>x.tk===t.key && !x.sec).length;
-  return ks.find(t=>isReserved(t.key) && !times(t)) || ks.find(t=>!times(t)) || ks.slice().sort((a,b)=>times(a)-times(b))[0];
+  const pref = ks.filter(t=>inPhaseYears(t.key));
+  return pref.find(t=>!times(t)) || ks.find(t=>!times(t)) || (pref.length ? pref : ks).slice().sort((a,b)=>times(a)-times(b))[0];
 }
-// Ett dagspass: titel, vad du gör, ungefärlig tid, knappar och om det är gjort idag
-function dayPlan(dow, phase, c){
-  const A = (label, go, primary) => ({label, go, primary});
-  const appA = A('Huvudräkning', ()=>setTab('hr'));
-  const mixA = n => A(`Blandat set (${n})`, ()=>startMix(n), true);
-  const dueA = c.due ? A(`Felbanken (${c.due})`, ()=>startDue(), true) : null;
-  const fullA = c.full ? A(`Fullt pass: ${examShort(c.full.date)} pass ${c.full.pass}`, ()=>startPass(c.full), true) : null;
-  const topA = (w, fallbackN) => w ? A('Träna '+topicName(w.code), ()=>startTopic(w.code), true) : mixA(fallbackN);
-  const done = c.done;
-  if (phase==='last'){
-    if (c.dl<=1) return {title:'Vila', text:'Inga uppgifter idag. Gå igenom dina lärdomar i lugn takt om du vill, och sov ordentligt.', min:0, acts:[], done:true};
-    if (dow===5) return {title:'Vila', text:'Bara appen, 5–10 minuter.', min:10, acts:[appA], done:done.app};
-    return {title:'Kort pass', text:'Appen 10 minuter, sedan felbanken eller ett blandat set med 10 uppgifter. Inga nya ämnen.', min:30, acts:[dueA, mixA(10), appA].filter(Boolean), done:done.due || done.mix};
+const sessKind = x => x.kind || LIB.tests[x.tk]?.kind || (Object.keys(x.bySec||{}).some(s=>SEC[s]?.part==='k') ? 'k' : 'v');
+
+// Vad som är gjort en viss dag
+function plDone(day){
+  const ss = P.sessions.filter(x=>localDay(x.d)===day);
+  const has = f => ss.some(f);
+  return {
+    kort: (SR.summary().days||[]).includes(day) || (day===isoDay() && !!SR.summary().today),
+    topic: has(x=>/^Ämnesträning|^Riktad träning · XYZ/.test(x.label)),
+    mix: has(x=>/^Blandad träning/.test(x.label)),
+    due: has(x=>x.label==='Felbanken'),
+    dtk: has(x=>/^Riktad träning · DTK/.test(x.label)),
+    verbal: has(x=>/^Riktad träning · (MEK|LÄS|ELF|ORD)/.test(x.label) || (x.sec && SEC[x.sec]?.part==='v')),
+    mekls: has(x=>/^Riktad träning · (MEK|LÄS)/.test(x.label)),
+    fullK: has(x=>x.tk && !x.sec && sessKind(x)==='k'),
+    fullV: has(x=>x.tk && !x.sec && sessKind(x)==='v'),
+    fullN: ss.filter(x=>x.tk && !x.sec).length,
+    sum: !!(P.plan?.sum||{})[monOf(day)],
+  };
+}
+const verbalLight = () => { const l = fullPasses('v').slice(0,2); return l.length===2 && l.every(x=>x.s>=36); };
+const verbalLow = () => { const t = isoDay(), v = recentAvg('v'); return t>='2027-02-01' && t<='2027-02-28' && !!v && v.avg < 34; };
+const fullDayDone = () => P.sessions.some(x=>{ const d = localDay(x.d); return d>='2027-03-01' && plDone(d).fullN >= 4; });
+
+// Ett pass i veckomallen: {key, lvl, when (m = morgon, k = kväll), title, sub, text, min, acts, done}
+function daySlots(day, opts={}){
+  const ph = phaseOn(day); if (!ph) return [];
+  const dow = new Date(day+'T12:00:00').getDay(), D = plDone(day), lvl = weekLevel(day), today = day===isoDay();
+  const wk = Math.max(0, weeksBetween('2026-11-23', day));
+  const A = (label, go) => ({label, go});
+  const nDue = today ? dueErrItems().length : 0;
+  const dueA = A(today && nDue ? `Felbanken (${nDue})` : 'Felbanken', ()=>startDue());
+  const mixA = A('Blandat set (15)', ()=>startMix(15, {secs:['XYZ','KVA'], ms:15*60e3}));
+  const fk = nextFullPass('k'), fv = nextFullPass('v');
+  const fullKA = fk ? A(`Kvantpass: ${examShort(fk.date)} pass ${fk.pass}`, ()=>startPass(fk)) : null;
+  const fullVA = fv ? A(`Verbalpass: ${examShort(fv.date)} pass ${fv.pass}`, ()=>startPass(fv)) : null;
+  const tps = weekTopics(day, dow);
+  const topicSlot = (t, lvl, when, min, n, extra='') => ({key:'topic', lvl, when, title: t ? 'XYZ-ämne: '+t.name : 'XYZ-ämne', sub: (t ? t.name : 'veckans svagaste ämne')+` · ${min} min`,
+    text:'Läs ett löst exempel i förklaringen, gör liknande uppgifter och till sist några utan hjälp.'+extra, min,
+    acts:[A(t ? 'Träna '+t.name : 'Träna XYZ', ()=> t ? startTopic(t.codes, n, t.name) : startRT('XYZ','new',n,true))], done:D.topic});
+  const verbalSlot = (lvl, when, fri) => ({key:'verbal', lvl, when, title: fri ? 'Verbal: LÄS eller ELF' : 'Verbal: MEK eller LÄS', sub:'ca 10 min',
+    text: fri ? 'En LÄS- eller ELF-text med beläggskontroll: peka ut raden som bevisar svaret innan du väljer.' : 'MEK 10 uppgifter på 8 minuter (tiden gäller hela delen), eller en LÄS-text med beläggskontroll.', min:12,
+    acts: fri ? [A('LÄS (5)', ()=>startRT('LÄS','new',5,false)), A('ELF (5)', ()=>startRT('ELF','new',5,false))]
+      : [A('MEK (10)', ()=>startRT('MEK','new',10,false,8*60e3)), A('LÄS (5)', ()=>startRT('LÄS','new',5,false))], done:D.verbal});
+  const kort = {key:'kort', lvl:1, when:'m', title:'Mattekort', sub:'5–10 min', text:'Huvudräkningens repetitioner, 5–10 minuter i början av passet.', min:10, acts:[A('Huvudräkning', ()=>setTab('hr'))], done:D.kort};
+  const fullK = {key:'fullK', lvl:3, when:'m', title:'Fullt kvantpass', sub:'55 min + loggning', text:'55 minuter med kontrollpunkterna KVA 22 min och NOG 32 min. Ange orsak för varje fel direkt efteråt (ca 15 min).', min:70, acts:[fullKA].filter(Boolean), done:D.fullK, needPass:!fk};
+  const sum = {key:'sum', lvl:1, when:'m', title:'Veckans summering', sub:'20 min', text:'Förlorade poäng per ämne, välj nästa veckas två ämnen och gör nya metodvalskort av veckans fel.', min:20,
+    acts:[A('Till summeringen', ()=>$('#summary')?.scrollIntoView({behavior:'smooth',block:'start'}))], done:D.sum};
+  let s = [kort];
+
+  if (ph.id==='jul'){
+    if (dow===1 || dow===4) s.push({key:'due', lvl:1, when:'m', title:'Felbanken', sub:'30 min', text:'Omförsöken som förfaller, från noll. Inget nytt.', min:30, acts:[dueA], done:D.due});
+  } else if (ph.id==='ned'){
+    if (day===addDays(PLAN_EXAM,-1)) s = [{key:'vila', lvl:1, when:'m', title:'Vila', sub:'sömn före provet', text:'Inga uppgifter idag. Bläddra gärna i dina insikter i lugn takt och sov ordentligt.', min:0, acts:[], done:true}];
+    else s.push({key:'due', lvl:1, when:'m', title:'Felbanken', sub:'20–30 min', text:'Bara omförsök från felbanken. Inga nya pass'+(day >= addDays(PLAN_EXAM,-3) ? ' de tre sista dagarna.' : '.'), min:25, acts:[dueA], done:D.due});
+  } else {
+    const sim = ph.id==='sim', light = verbalLight() && wk%3!==0, low = verbalLow();
+    switch (dow){
+      case 1: s.push(topicSlot(tps[0], 2, 'm', 30, 8), {key:'mix', lvl:1, when:'k', title:'Blandat XYZ/KVA-set', sub:'15 uppg. · ca 15 min', text:'15 uppgifter ur XYZ och KVA i blandad ordning på ca 15 minuter, sedan rättning.', min:30, acts:[mixA], done:D.mix}); break;
+      case 2: s.push({key:'dtk', lvl:2, when:'m', title:'DTK-block', sub:'6 uppg. · 12 min', text:'6 DTK-uppgifter på 12 minuter, sedan genomgång.', min:30, acts:[A('DTK-block (6)', ()=>startRT('DTK','new',6,false,12*60e3))], done:D.dtk},
+        light ? {key:'mix', lvl:2, when:'k', title:'Kvant i stället för verbal', sub:'verbal vilar', text:'Verbal ligger på 36 av 40 eller mer, så den här veckan går tiden till kvant.', min:30, acts:[mixA], done:D.mix} : verbalSlot(2,'k',false)); break;
+      case 3:
+        if (sim) s.push({key:'fullK', lvl:3, when:'m', title:'Två pass i följd', sub:'kvant + verbal, ca 2 h', text:'Ett kvantpass och ett verbalpass i följd med en kort paus, för att träna uthålligheten. Planen vill ha det minst tre gånger i mars.', min:125, acts:[fullKA, fullVA].filter(Boolean), done:D.fullK && D.fullV, needPass:!fk});
+        else if (ph.id==='grund' && wk%2===1) s.push(topicSlot(tps[0], 3, 'm', 60, 15, ' En längre omgång, 60 minuter. Nästa onsdag är det fullt kvantpass.'));
+        else s.push(fullK);
+        break;
+      case 4: s.push({key:'due', lvl:1, when:'m', title:'Felbanken', sub:'30 min', text:'Omförsöken som förfaller, från noll och utan att titta på lösningen.', min:30, acts:[dueA], done:D.due},
+        low ? {key:'mekls', lvl:2, when:'k', title:'MEK och LÄS i stället för XYZ', sub:'verbal under 34', text:'Verbal låg under 34 av 40 i februari, så ett kvantpass i veckan går till MEK och LÄS tills du är tillbaka.', min:30, acts:[A('MEK (10)', ()=>startRT('MEK','new',10,false,8*60e3)), A('LÄS (5)', ()=>startRT('LÄS','new',5,false))], done:D.mekls}
+          : topicSlot(ph.id==='grund' ? grundTopic(day, dow) : tps[0], 2, 'k', 30, 8, ph.id==='grund' ? '' : ' Samma ämne som i måndags.')); break;
+      case 5: s.push(tps[1] && ph.id!=='grund' ? topicSlot(tps[1], 4, 'm', 30, 8, ' Veckans andra ämne.') : {key:'mix', lvl:4, when:'m', title:'Blandat set eller omförsök', sub:'ca 30 min', text:'Ett extra blandat set, eller fler omförsök ur felbanken.', min:30, acts:[mixA, dueA], done:D.mix || D.due},
+        light ? null : verbalSlot(4,'k',true)); break;
+      case 6:
+        s.push(sum);
+        if (sim && !fullDayDone() && day <= '2027-03-31') s.push({key:'fullday', lvl:4, when:'k', title:'Hel provdag', sub:'4 pass, ca 4 h', text:'Fyra pass i följd (kvant, verbal, kvant, verbal) med pauser som på provet. Planen vill ha en hel provdag en helg i mars.', min:240, acts:[fullKA, fullVA].filter(Boolean), done:D.fullN>=4, needPass:!fk});
+        else if ((ph.id==='riktad' && wk%2===0 && !light) || sim) s.push({key:'fullV', lvl:3, when:'k', title:'Fullt verbalpass', sub:'55 min', text:'Kontrollpunkter: ORD klart vid 3 min, LÄS vid 25 min och MEK vid 33 min, så att ELF får sina 22 minuter.', min:70, acts:[fullVA].filter(Boolean), done:D.fullV});
+        break;
+      case 0:
+        s.push({key:'vila', lvl:1, when:'m', title:'Vila', sub:'eller ta igen', text:'Vila, eller ta igen ett missat pass från veckan.', min:0, acts:[], done:true});
+        if (!opts.noCatchUp){
+          // nivå 1-pass som inte blev av måndag–lördag
+          const missed = [];
+          for (let i=6;i>=1;i--){ const d = addDays(day, -i); if (d > isoDay()) continue;
+            for (const x of daySlots(d, {noCatchUp:true})) if (x.lvl===1 && !x.done && !['kort','vila','sum'].includes(x.key)) missed.push(Object.assign({}, x, {title:'Ta igen: '+x.title, when:'k', done:D[x.key]})); }
+          s.push(...missed.slice(0,2));
+        }
+        break;
+    }
   }
-  const base = phase==='base';
-  switch (dow){
-    case 1: return {title:'Blandat set', text:'Appen 10 minuter. Sedan 15 uppgifter ur XYZ, KVA och NOG från flera prov, omkastade, ungefär en minut per uppgift.', min:45, acts:[mixA(15), appA], done:done.mix};
-    case 2: return {title:'Svagt ämne 1', text:`Appen 10 minuter. Sedan ${c.w1 ? topicName(c.w1.code) : 'ditt svagaste ämne (visas när du har gjort några uppgifter)'}: läs 1–2 lösta exempel i förklaringarna, gör liknande uppgifter och till sist tre utan hjälp.`+(base ? ' Grundfasen: ta gärna två set och repetera grunderna i ämnet.' : ''), min: base ? 50 : 40, acts:[topA(c.w1, 15), appA], done:done.topic};
-    case 3: return phase==='end'
-      ? {title:'Fullt kvantpass', text:'Veckans första fulla pass: 55 minuter med kontrollpunkterna 22 och 32 minuter. Klassa felen direkt efteråt.', min:90, acts:[fullA].filter(Boolean), done:done.full}
-      : {title:'Felbanken', text:'Appen 10 minuter. Sedan alla omförsök som förfaller, från noll och med tid.'+(c.due ? '' : ' Inga fel förfaller idag, så gör ett blandat set i stället.'), min:30, acts:[dueA || mixA(10), appA], done:done.due || (!c.due && done.mix)};
-    case 4: return {title:'DTK-block', text:'Appen 10 minuter. Sedan 12 DTK-uppgifter på 23 minuter. Avsluta gärna med några KVA- eller NOG-uppgifter där du bara avgör svarsbokstaven.', min:40, acts:[A('DTK-block (12)', ()=>startRT('DTK','new',12,false), true), appA], done:done.dtk};
-    case 5: return {title:'Vila', text:'Bara appen, 5–10 minuter.', min:10, acts:[appA], done:done.app};
-    case 6: return {title: phase==='end' ? 'Två fulla pass' : 'Fullt kvantpass', text: phase==='end'
-        ? 'Två kvantpass i följd med en kort paus emellan, för att träna uthålligheten. Kontrollpunkterna 22 och 32 minuter gäller i båda. Klassa felen efteråt.'
-        : '55 minuter med ett av de nyare passen och kontrollpunkterna 22 och 32 minuter. Klassa felen direkt efteråt.', min: phase==='end' ? 150 : 90, acts:[fullA].filter(Boolean), done:done.full};
-    default: return {title:'Svagt ämne 2', text:`Appen 10 minuter. Sedan ${c.w2 ? topicName(c.w2.code) : 'ditt näst svagaste ämne'} och de omförsök som förfaller. Gör egna kort av veckans lärdomar i felloggen.`+(phase==='end' ? ' Ta felbanken extra noga, eftersom onsdagen nu är ett fullt pass.' : ''),
-      min:40, acts:[topA(c.w2, 10), dueA, A('Felloggen', ()=>setTab('fr'))].filter(Boolean), done:done.topic};
-  }
+  // baslinjen först, tills ett kvantpass och ett verbalpass är gjorda
+  if (today && ph.id==='grund' && !(P.baseline?.k && P.baseline?.v))
+    s.splice(1, 0, {key:'base', lvl:1, when:'m', title:'Baslinje', sub:'ett kvantpass + ett verbalpass', text:'Ett kvantpass och ett verbalpass på tid som utgångsläge. Resultaten sparas som baslinje under Framsteg.', min:130,
+      acts:[!P.baseline?.k ? fullKA : null, !P.baseline?.v ? fullVA : null].filter(Boolean), done:false, needPass:!fk && !P.baseline?.k});
+  return s.filter(x=>x && x.lvl <= lvl);
 }
-function todayContext(){
-  const today = isoDay(), dl = daysLeft();
-  const todays = P.sessions.filter(x=>localDay(x.d)===today);
-  const has = f => todays.some(f);
-  const wk = weakTopics(2).list;
-  return {dl, w1:wk[0]||null, w2:wk[1]||wk[0]||null, due:dueErrItems().length, full:nextFullPass(),
-    done:{mix:has(x=>/^Blandad träning/.test(x.label)), topic:has(x=>/^Ämnesträning/.test(x.label)), due:has(x=>x.label==='Felbanken'),
-      dtk:has(x=>/^Riktad träning · DTK/.test(x.label)), full:has(x=>x.tk && !x.sec), app:!!SR.summary().today}};
+
+// ---------- Kontrollpunkter och beslutsregler ----------
+const PLAN_CHECKS = [
+  {d:'2026-12-20', k:25, v:33, eq:'1,1 + 1,5'},
+  {d:'2027-01-31', k:28, v:34, eq:'1,3 + 1,6'},
+  {d:'2027-02-28', k:31, v:35, eq:'1,4 + 1,7'},
+  {d:'2027-03-31', goal:'1.5', k:29, v:35, eq:'1,3 + 1,7'},
+  {d:'2027-03-31', goal:'1.7', k:34, v:36, eq:'1,6 + 1,8'},
+];
+// Hela pass omräknade till 40 uppgifter, nyast först. I simuleringen räknas gissningar med (som på provet).
+function fullPasses(kind){ return P.sessions.filter(x=>x.tk && !x.sec && x.n && sessKind(x)===kind).map(x=>({d:x.d, s:40*(x.cg ?? x.c)/x.n})); }
+function recentAvg(kind){ const l = fullPasses(kind).slice(0,2); return l.length ? {avg:l.reduce((a,x)=>a+x.s,0)/l.length, n:l.length} : null; }
+const planGoal = () => P.plan?.goal || '1.7';
+function nextCheck(){
+  const t = isoDay();
+  return PLAN_CHECKS.find(c=>c.d>=t && (!c.goal || c.goal===planGoal())) || null;
 }
-function todayPanel(){
-  const c = todayContext(), phase = planPhase(c.dl), dow = new Date().getDay();
-  const p = dayPlan(dow, phase.id, c);
-  const week = [1,2,3,4,5,6,0].map(d=>{ const q = d===dow ? p : dayPlan(d, phase.id, Object.assign({}, c, {done:{}}));
-    return el('li',{class:(d===dow?'nu':'')+(d===dow && p.done?' done':'')}, el('b',{}, WDAY[d]), el('span',{}, q.title)); });
+// XYZ andel rätt per vecka (delprovsloggen) och vanligaste orsaken de senaste tre veckorna
+function xyzStalled(){
+  const by = {};
+  for (const r of delprovRows()) if (r.sec==='XYZ' && r.d){ const w = monOf(localDay(r.d)); const b = by[w] ||= {c:0,n:0}; b.c += r.c; b.n += r.n; }
+  const cur = monOf(isoDay()), weeks = [3,2,1].map(i=>addDays(cur, -7*i)), before = addDays(cur, -28);
+  if (!by[before]?.n || weeks.some(w=>!by[w]?.n)) return null;
+  const base = by[before].c/by[before].n, best = Math.max(...weeks.map(w=>by[w].c/by[w].n));
+  if (best > base + 0.03) return null;
+  const since = Date.now() - 21*86400000, cnt = {};
+  for (const m of P.mistakes) if (m.sec==='XYZ' && m.ftype && Date.parse(m.d) >= since) cnt[m.ftype] = (cnt[m.ftype]||0)+1;
+  const top = Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+  return {cause: top ? top[0] : null};
+}
+function planRules(){
+  const t = isoDay(), k = recentAvg('k'), out = [];
+  if (t>='2027-01-31' && t<'2027-03-01' && k && k.avg < 26 && planGoal()==='1.7')
+    out.push({text:`Kvant ligger på ${fmtN1(k.avg)} av 40, under 26. Sikta på 1,5, lägg nivå 4-tiden på XYZ och släpp sträckmålet utan dåligt samvete.`,
+      act:{label:'Byt mål till 1,5', go:()=>{ P.plan ||= {}; P.plan.goal = '1.5'; P.goal = 1.5; store.save(); render(); toast('Målet är nu 1,5.'); }}});
+  const st = xyzStalled();
+  if (st) out.push({text:'XYZ har stått still i tre veckor.'+(st.cause==='Tid' ? ' Vanligaste orsaken är "tid": träna uppgiftstypen på tid.' : st.cause==='Begrepp' ? ' Vanligaste orsaken är "begrepp": gå tillbaka till genomgång i Matteboken.' : st.cause ? ` Vanligaste orsaken är "${st.cause.toLowerCase()}".` : ' Ange orsak för dina XYZ-fel i felloggen, så syns vad som bromsar.')});
+  if (verbalLight()) out.push({text:'Verbal 36 av 40 eller mer två pass i rad: verbal går ner till ett pass var tredje vecka och all övrig tid går till kvant. Veckomallen är anpassad.'});
+  if (verbalLow()) out.push({text:'Verbal under 34 av 40 i februari: ett kvantpass i veckan (torsdag kväll) går till MEK och LÄS tills du är tillbaka.'});
+  return out;
+}
+function checkLine(){
+  const c = nextCheck(); if (!c) return null;
+  const k = recentAvg('k'), v = recentAvg('v');
+  const me = (a, goal) => a ? el('b',{class:a.avg>=goal?'okc':'lowc'}, fmtN1(a.avg)) : '–';
+  return el('p',{class:'note',style:'margin:0'}, `Nästa kontrollpunkt ${shortDate(c.d)}${c.goal ? ' (mål '+c.goal.replace('.',',')+')' : ''}: kvant ${c.k} och verbal ${c.v} av 40. Du (snitt av två senaste passen): kvant `, me(k, c.k), ', verbal ', me(v, c.v), '.');
+}
+function checksPanel(){
+  const k = recentAvg('k'), v = recentAvg('v'), nx = nextCheck(), b = P.baseline||{};
+  const cell = (a, goal, isNext) => isNext && a ? el('td',{class:'n'}, el('span',{class:'tag '+(a.avg>=goal?'ok':a.avg>=goal-2?'norm':'bad')}, fmtN1(a.avg))) : el('td',{class:'n'}, '–');
+  const rules = planRules();
+  return el('section',{class:'panel'}, el('h2',{}, 'Kontrollpunkter'),
+    el('p',{class:'note'}, 'Mätt på ett helt pass (40 uppgifter). Ett enskilt pass svajar, så appen jämför snittet av de två senaste. Fram till februari följer raderna vägen mot 1,7. Ligger du lite under är 1,5 fortfarande inom räckhåll.'),
+    el('div',{class:'tbl-wrap'}, el('table',{class:'log'},
+      el('thead',{}, el('tr',{}, ['Datum','Kvant','Verbal','Motsvarar','Du kvant','Du verbal'].map((h,i)=>el('th',{class:i?'n':''}, h)))),
+      el('tbody',{},
+        el('tr',{}, el('td',{}, 'Baslinje'), el('td',{class:'n'}, b.k ? `${fmtN1(40*b.k.c/b.k.n)}` : '–'), el('td',{class:'n'}, b.v ? `${fmtN1(40*b.v.c/b.v.n)}` : '–'), el('td',{class:'n'}, ''), el('td',{}), el('td',{})),
+        PLAN_CHECKS.map(c=>{ const isNext = c===nx; return el('tr',{class:isNext?'nu':''}, el('td',{}, shortDate(c.d)+(c.goal ? ', mål '+c.goal.replace('.',',') : '')),
+          el('td',{class:'n'}, `${c.k} av 40`), el('td',{class:'n'}, `${c.v} av 40`), el('td',{class:'n'}, c.eq), cell(k, c.k, isNext), cell(v, c.v, isNext)); })))),
+    el('div',{class:'row'}, el('span',{class:'label'}, 'Mål'),
+      ['1.5','1.7'].map(g=>el('button',{type:'button',class:'fchip'+(planGoal()===g?' on':''),'aria-pressed':planGoal()===g?'true':'false',onclick:()=>{ P.plan ||= {}; P.plan.goal = g; store.save(); render(); }}, g.replace('.',',')+(g==='1.7' ? ' (sträckmål)' : ' (nöjd)')))),
+    el('h3',{class:'sub'}, 'Beslutsregler'),
+    rules.length ? el('ul',{class:'insights'}, rules.map(r=>el('li',{}, r.text, r.act ? [' ', el('button',{class:'btn small',type:'button',onclick:r.act.go}, r.act.label)] : null)))
+      : el('p',{class:'note'}, 'Ingen regel slår till just nu. Appen säger till om kvant ligger under 26 den 31 januari, om XYZ står still i tre veckor, eller om verbal hamnar över 36 eller under 34.'));
+}
+
+// ---------- Veckans summering (lördag) ----------
+function summaryPanel(){
+  const day = isoDay(), ph = curPhase(), mon = monOf(day), next = addDays(mon, 7);
+  const st = topicStats(new Date(mon+'T00:00:00').getTime()).filter(b=>b.lost>0).sort((a,b)=>b.lost-a.lost);
+  const done = !!(P.plan?.sum||{})[mon];
+  const codes = Object.keys(window.AMNE_NAMN||{});
+  const nextPh = phaseOn(next);
+  const chooses = nextPh && nextPh.id!=='grund' && nextPh.id!=='jul' && nextPh.id!=='ned';
+  const cur = (P.plan?.topics||{})[next] || weakTopics(2).list.map(b=>b.code);
+  const sel = i => el('select',{class:'fin','aria-label':'Ämne '+(i+1)}, codes.map(c=>el('option',{value:c,selected:cur[i]===c}, topicName(c))));
+  const s1 = sel(0), s2 = sel(1);
+  return el('section',{class:'panel',id:'summary'}, el('h3',{}, 'Veckans summering'+(done ? ' ✓' : '')),
+    st.length ? el('div',{class:'tbl-wrap'}, el('table',{class:'log'},
+      el('thead',{}, el('tr',{}, ['Ämne','Förlorade poäng','Fel','Långsamma'].map((h,i)=>el('th',{class:i?'n':''}, h)))),
+      el('tbody',{}, st.slice(0,6).map(b=>el('tr',{}, el('td',{}, topicName(b.code)), el('td',{class:'n'}, fmtN1(b.lost)), el('td',{class:'n'}, b.red), el('td',{class:'n'}, b.orange))))))
+      : el('p',{class:'empty'}, 'Inga förlorade poäng i ämnen med ämnestagg den här veckan.'),
+    chooses ? el('div',{class:'row'}, el('span',{class:'label'}, 'Nästa veckas två ämnen'), s1, s2)
+      : el('p',{class:'note'}, nextPh?.id==='grund' ? `Nästa veckas XYZ-ämne enligt planen: ${grundTopic(addDays(next,0), 1).name}.` : 'Nästa vecka väljs inga ämnen.'),
+    el('p',{class:'note'}, 'Gör nya metodvalskort av veckans fel: skriv en insikt under Felloggen och tryck "Gör ett kort av insikten".'),
+    el('div',{class:'row'},
+      el('button',{class:'btn primary small',type:'button',onclick:()=>{ P.plan ||= {}; (P.plan.sum ||= {})[mon] = day; if (chooses) (P.plan.topics ||= {})[next] = [s1.value, s2.value]; store.save(); render(); toast('Veckans summering är sparad.'); }}, done ? 'Spara igen' : 'Spara summeringen'),
+      el('button',{class:'btn ghost small',type:'button',onclick:()=>setTab('fr')}, 'Till felloggen')));
+}
+
+// ---------- Planrutan på startsidan ----------
+function planPanel(){
+  const ph = curPhase(), day = isoDay(), dow = new Date().getDay();
+  if (!ph) return el('div',{class:'todayplan box'}, el('p',{class:'note'}, 'Provdagen har passerat. Planen är slut, lycka till!'));
+  const lvl = weekLevel(), slots = daySlots(day);
+  const week = [1,2,3,4,5,6,0].map(d=>{ const dd = addDays(monOf(day), (d+6)%7), xs = daySlots(dd, {noCatchUp:true}).filter(x=>x.key!=='kort');
+    return el('li',{class:(d===dow?'nu':'')}, el('b',{}, WDAY[d]), el('span',{}, xs.length ? xs.map(x=>x.title.replace(/^XYZ-ämne: /,'XYZ: ')).join(' · ') : 'Mattekort')); });
+  const t = day;
   return el('div',{class:'todayplan box'},
     el('div',{class:'todaytask'},
-      el('span',{class:'label'}, `${['Söndag','Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag'][dow]} · ${phase.name}`),
-      el('h4',{}, p.title+(p.done ? ' ✓' : '')),
-      el('p',{class:'note',style:'margin:0;max-width:70ch'}, p.text+(p.min ? ` Cirka ${p.min} minuter.` : '')),
-      p.acts.length ? el('div',{class:'row'}, p.acts.map(a=>el('button',{class:'btn small'+(a.primary && !p.done ? ' primary' : ''),type:'button',onclick:a.go}, a.label))) : null,
-      !c.full && (dow===6 || (phase.id==='end' && dow===3)) ? el('p',{class:'note'}, 'Läs in ett kvantprov med facit för att kunna göra ett fullt pass.') : null),
-    el('ul',{class:'weekplan','aria-label':'Veckans plan'}, week),
-    el('p',{class:'note',style:'margin:0'}, phase.note));
+      el('span',{class:'label'}, `Fas ${ph.nr} ${ph.name} (${shortDate(ph.from)} – ${shortDate(ph.to)}) · nivå ${lvl} ${LEVELS[lvl]}`),
+      el('p',{class:'note',style:'margin:0;max-width:75ch'}, ph.note),
+      ph.level > 1 ? el('div',{class:'row'}, el('span',{class:'note'}, lvl < ph.level ? 'Sänkt den här veckan. Nästa vecka gäller nivå '+ph.level+' igen.' : 'Trång vecka? Sänk bara den här veckan:'),
+        Array.from({length:ph.level},(_,i)=>i+1).map(l=>el('button',{type:'button',class:'fchip'+(l===lvl?' on':''),'aria-pressed':l===lvl?'true':'false',title:LEVELS[l],onclick:()=>setWeekLevel(l)}, `${l} ${LEVELS[l]}`))) : null,
+      checkLine(),
+      t>='2027-01-01' && t<='2027-01-14' ? el('p',{class:'note warnline'}, 'Anmälan till provet är öppen 7–14 januari på studera.nu. Kontrollera samtidigt att provdatumet är 10 april.') : null,
+      planRules().length ? el('p',{class:'note warnline'}, 'En beslutsregel har slagit till. Se Kontrollpunkter under Framsteg.') : null),
+    el('ul',{class:'weekplan','aria-label':'Veckans plan'}, week));
+}
+// Dagens pass som lista med alla knappar
+function todayList(slots){
+  return el('div',{class:'plist box'}, slots.map(x=>el('div',{class:'prow'+(x.done?' done':'')},
+    el('div',{class:'pmain'},
+      el('b',{}, x.title+(x.done ? ' ✓' : '')),
+      el('span',{class:'chip'}, (x.when==='m' ? 'Morgon' : 'Kväll')+' · nivå '+x.lvl),
+      x.min ? el('span',{class:'note'}, `ca ${x.min} min`) : null),
+    el('div',{class:'psub'}, el('span',{class:'note'}, x.text),
+      x.acts.map((a,i)=>el('button',{class:'btn small'+(i===0 && !x.done ? ' primary' : ''),type:'button',onclick:a.go}, a.label)),
+      x.needPass ? el('span',{class:'note'}, 'Inget pass att göra: läs in äldre prov (2012–2022) eller prov med facit.') : null))));
 }
 function testsSorted(){ return Object.values(LIB.tests).sort((a,b)=> a.date===b.date ? a.pass-b.pass : b.date.localeCompare(a.date)); }
 // Mappval fungerar inte på iPhone/iPad/Android: där visas bara "Välj PDF-filer".
@@ -3021,19 +3352,11 @@ function renderHome(){
       el('label',{class:'hdate'}, 'Provdag', dateIn));
   }
 
-  // ----- Dagens stig: huvudräkning, repetera fel och ett delprov -----
-  const today = isoDay(), sr = SR.summary();
-  const doneToday = f => P.sessions.some(s=>localDay(s.d)===today && f(s));
-  const stations = [{title:'Huvudräkning', sub: sr.today ? 'Klart idag' : 'ca 5 min', done: !!sr.today, go:()=>setTab('hr')}];
-  if (!tests.length) stations.push({title:'Läs in dina prov', sub:'provhäften och facit', done:false, go:()=>{ $('#drop')?.scrollIntoView({behavior:'smooth',block:'center'}); }});
-  if (openLoaded.length){
-    const n = Math.min(openLoaded.length, 10);
-    stations.push({title:`Repetera ${n} fel`, sub:`${openLoaded.length} sparade fel`, done: doneToday(s=>s.label==='Repetera fel'),
-      go:()=>startSession(shuffle(openLoaded).slice(0,n).map(m=>({tk:m.tk,n:m.n,sec:m.sec,answer:LIB.tests[m.tk].facit?.[m.n-1]||null})),'Repetera fel')});
-  }
-  const focus = practisable.find(c=>!P.stats[c]?.n) || (practisable.includes(weak) ? weak : practisable[0]);
-  if (focus) stations.push({title:`Öva ${focus}`, sub: P.stats[focus]?.n ? (focus===weak ? `svagast · ${secPct(focus)} % rätt` : `${secPct(focus)} % rätt`) : 'inte övat än',
-    done: doneToday(s=>!!s.sec), go:()=>startSec(leastPractised(availFor(focus), focus), focus)});
+  // ----- Dagens stig: dagens pass ur studieplanens veckomall -----
+  const today = isoDay();
+  const slots = daySlots(today);
+  const stations = slots.map(x=>({title:x.title, sub:x.done && x.key!=='vila' ? 'Klart' : x.sub, done:x.done, go:x.acts[0]?.go || (()=>$('#todaylist')?.scrollIntoView({behavior:'smooth',block:'start'}))}));
+  if (!tests.length) stations.splice(1, 0, {title:'Läs in dina prov', sub:'provhäften och facit', done:false, go:()=>{ $('#drop')?.scrollIntoView({behavior:'smooth',block:'center'}); }});
   const next = stations.find(s=>!s.done) || null;
   const left = stations.filter(s=>!s.done).length;
   const all = [...stations, {goal:true, title:'Dagens mål', sub: left ? (left===1 ? '1 steg kvar' : left+' steg kvar') : 'Klart för idag!', done:!left}];
@@ -3084,18 +3407,13 @@ function renderHome(){
         !t.facit ? el('span',{class:'chip missing',title:'Utan facit kan passet inte rättas. Lägg till facit-filen för '+examSeason(t.date)+' ('+t.date+').'},'Facit saknas')
           : nf ? el('span',{class:'chip missing'}, `Facit saknas för ${nf} uppg.`) : null,
         missingSecs.length ? el('span',{class:'note'}, `${missingSecs.join(', ')} finns inte i filen`) : null,
-        t.kind==='k' ? el('button',{class:'btn ghost small resbtn',type:'button','aria-pressed':res?'true':'false',
+        true ? el('button',{class:'btn ghost small resbtn',type:'button','aria-pressed':res?'true':'false',
           title: res ? 'Gör passet tillgängligt för träning igen' : 'Spara passet orört till en fullständig simulering. Riktad träning och delprovsträning hoppar över det.',
           onclick:()=>{ setReserved(t.key, !res); render(); toast(res ? 'Passet används i träningen igen.' : 'Passet är reserverat för helsimulering.'); }}, res ? 'Sluta reservera' : 'Reservera') : null));
   })) : el('p',{class:'empty'},'Inga prov inlästa än.');
-  // förslag: reservera de 4 senaste kvantpassen när det finns gott om äldre pass att träna på
-  const kvTests = tests.filter(t=>t.kind==='k');
-  const resHint = kvTests.length >= 8 && !kvTests.some(t=>isReserved(t.key)) && !P.resHintDone ? el('div',{class:'panel seed'},
-    el('p',{class:'note'}, `Du har ${kvTests.length} kvantpass inlästa. Spara de 4 senaste orörda till fullständiga simuleringar närmare provet, så tränar du på de äldre i Riktad träning.`),
-    el('div',{class:'row'},
-      el('button',{class:'btn primary small',type:'button',onclick:()=>{ kvTests.slice(0,4).forEach(t=>setReserved(t.key, true)); P.resHintDone = true; store.save(); render(); }}, 'Reservera de 4 senaste'),
-      el('button',{class:'link',type:'button',onclick:()=>{ P.resHintDone = true; store.save(); render(); }}, 'Inte nu'))) : null;
-
+  // studieplanen: pass från 2023 och framåt sparas automatiskt till simuleringen i mars
+  const kvTests = tests.filter(t=>t.kind==='k' && t.facit);
+  const allReserved = kvTests.length>0 && kvTests.every(t=>isReserved(t.key));
   const log = P.sessions.length
     ? el('div',{class:'tbl-wrap'}, el('table',{class:'log'}, el('thead',{}, el('tr',{}, el('th',{},'Datum'), el('th',{},'Pass'), el('th',{class:'n'},'Rätt'), el('th',{class:'n'},'Tid'))),
         el('tbody',{}, P.sessions.slice(0,10).map(x=>el('tr',{},
@@ -3117,12 +3435,15 @@ function renderHome(){
     el('div',{class:'hhead'}, fields, cta),
     el('section',{}, el('h3',{class:'hsec'}, roadTitle), road),
     !tests.length ? drop : null,
-    tests.length ? el('section',{}, el('h3',{class:'hsec'},'Idag enligt veckoplanen'), todayPanel()) : null,
-    el('section',{}, el('h3',{class:'hsec'},'Dagens stig'), stig),
+    el('section',{}, el('h3',{class:'hsec'},'Studieplanen'), planPanel()),
+    allReserved ? el('section',{class:'panel seed'}, el('p',{class:'note'}, 'Alla inlästa kvantpass är från 2023 eller senare och sparas orörda till simuleringen i mars. Hämta äldre pass med facit (2012–2022) från studera.nu och läs in dem här, så har du något att träna på nu.')) : null,
+    el('section',{}, el('h3',{class:'hsec'},'Dagens pass'), stig),
+    el('section',{id:'todaylist'}, todayList(slots)),
+    [6,0].includes(new Date().getDay()) && curPhase() ? summaryPanel() : null,
     el('div',{class:'hcols'},
       el('section',{}, el('h3',{class:'hsec'},'Delprov, andel rätt'), el('div',{class:'dplist box'}, CODES.map(dpRow)),
         el('p',{class:'hhint'}, 'Klicka på en rad för att träna det delprovet.')),
-      el('section',{}, el('h3',{class:'hsec'},'Provhäften'), resHint, plist,
+      el('section',{}, el('h3',{class:'hsec'},'Provhäften'), plist,
         orphanFacit.length ? el('p',{class:'note'}, 'Facit finns men provhäftet saknas för: '+orphanFacit.join(', ')+'.') : null)),
     el('section',{class:'lower'}, el('div',{class:'panel'}, el('h3',{},'Senaste pass'), log), mist),
     el('section',{class:'lower'},
@@ -3153,6 +3474,7 @@ const isoDay = () => { const d = new Date(); return d.getFullYear()+'-'+String(d
 let frState = {edit:null, showAllLog:false, errFilter:'all'};
 function examRows(){ return (P.exams||[]).slice().sort((a,b)=> (a.date||'').localeCompare(b.date||'')); }
 const passTxt = r => r.tk ? `${examShort(r.tk.split('|')[0])} · pass ${r.tk.split('|')[1]}` : (r.exam ? r.exam+(r.pass?` · pass ${r.pass}`:'') : (r.label||'–'));
+const topCause = list => { const c = {}; for (const x of list) if (x.rec.ftype) c[x.rec.ftype] = (c[x.rec.ftype]||0)+1; const top = Object.entries(c).sort((a,b)=>b[1]-a[1])[0]; return top ? `${top[0]} (${top[1]})` : '–'; };
 function allErrors(){
   const app = P.mistakes.map(m=>({rec:m, d:m.d, where:`${examShort(m.tk.split('|')[0])} · pass ${m.tk.split('|')[1]} · uppg. ${m.n}`, sec:m.sec, src:'app'}));
   const own = (P.errs||[]).map(e=>({rec:e, d:e.d, where:[e.exam, e.pass?'pass '+e.pass:'', e.n?'uppg. '+e.n:''].filter(Boolean).join(' · ')||'–', sec:e.sec, src:'own'}));
@@ -3170,11 +3492,11 @@ function exportCsv(kind){
     ...examRows().map(e=>[e.date, e.name, e.type, e.v, e.k, e.t, P.goal, P.goal!=null && e.t!=null ? Math.round((P.goal-e.t)*100)/100 : '', e.comment])]));
   if (kind==='delprov') downloadFile('delprov.csv', csvOf([['Datum','Prov','Delprov','Rätt','Antal frågor','% rätt','Tid (min)','Källa','Kommentar'],
     ...delprovRows().map(r=>[fmtDay(r.d), passTxt(r), r.sec, r.c, r.n, r.n ? Math.round(1000*r.c/r.n)/10 : '', r.ms!=null ? Math.round(r.ms/6000)/10 : '', r.src==='app'?'Appen':'Egen', r.comment||''])]));
-  if (kind==='fellogg') downloadFile('fellogg.csv', csvOf([['Datum','Prov / pass / uppgift','Delprov','Ämne','Mitt svar','Facit','Tid (s)','Riktmärke (s)','Tidskvot','Feltyp','Vad gick fel','Lärdom / regel att komma ihåg','Klarad (2 rätt i tid)','Källa'],
+  if (kind==='fellogg') downloadFile('fellogg.csv', csvOf([['Datum','Prov / pass / uppgift','Delprov','Ämnestagg','Mitt svar','Facit','Tid (s)','Riktmärke (s)','Tidskvot','Orsak','Vad gick fel','Insikt','Nästa omförsök','Klarad (2 rätt i tid)','Källa'],
     ...allErrors().map(x=>{ const r = x.rec, app = x.src==='app', pace = SEC[x.sec]?.pace, t = app ? tasks()[r.key] : null;
       return [fmtDay(x.d), x.where, x.sec, app ? (topicOf(r.tk, r.n) ? topicName(topicOf(r.tk, r.n)) : '') : '', app ? r.chosen||'' : '', app ? r.answer||'' : '',
         app && r.ms!=null ? Math.round(r.ms/100)/10 : '', app ? pace : '', app && r.ms!=null && pace ? Math.round(r.ms/pace/100)/10 : '',
-        r.ftype||'', r.what||'', r.lesson||'', app ? (t && !needsWork(t) ? 'ja' : 'nej') : '', app?'Appen':'Egen']; })]));
+        r.ftype||'', r.what||'', r.lesson||'', app && t && needsWork(t) ? fmtDay(taskDue(t)) : '', app ? (t && !needsWork(t) ? 'ja' : 'nej') : '', app?'Appen':'Egen']; })]));
 }
 const svgEsc = s => String(s).replace(/[<&>"]/g, c=>({'<':'&lt;','&':'&amp;','>':'&gt;','"':'&quot;'}[c]));
 // enkla SVG-diagram som följer appens färger i ljust och mörkt läge
@@ -3210,17 +3532,7 @@ function renderProgress(){
   const inp = attrs => el('input', Object.assign({class:'fin'}, attrs));
   const tile = (big, small, cls='') => el('div',{class:'pdtile '+cls}, el('b',{class:'mono'}, big), el('span',{class:'note'}, small));
 
-  // 1. Förslag: lägg in uppgifterna från Excel-trackern
-  const seed = !P.seeded && goal==null && !(P.exams||[]).length ? el('section',{class:'panel seed'},
-    el('h3',{}, 'Från din Excel-tracker'),
-    el('p',{class:'note'}, 'Mål 1,50 · Tidigare prov 1 (skarpt): 1,10 · Tidigare prov 2 (skarpt): 1,25. Vill du lägga in dem här?'),
-    el('div',{class:'row'},
-      el('button',{class:'btn primary small',type:'button',onclick:()=>{ P.goal = 1.5; P.exams = [
-        {id:uid(), date:'', name:'Tidigare prov 1', type:'Skarpt', v:null, k:null, t:1.1, comment:'Från trackern (datum ej angivet)'},
-        {id:uid(), date:'', name:'Tidigare prov 2', type:'Skarpt', v:null, k:null, t:1.25, comment:'Från trackern (datum ej angivet)'}]; P.seeded = true; save(); }}, 'Lägg in'),
-      el('button',{class:'btn ghost small',type:'button',onclick:()=>{ P.seeded = true; save(); }}, 'Börja tomt'))) : null;
-
-  // 2. Översikt
+  // Översikt
   const withT = rows.filter(r=>r.t!=null), latest = withT[withT.length-1], best = withT.length ? Math.max(...withT.map(r=>r.t)) : null;
   const errs = allErrors(), unclass = errs.filter(x=>!x.rec.ftype).length;
   const overview = el('section',{class:'panel'},
@@ -3232,7 +3544,7 @@ function renderProgress(){
       tile(latest && goal!=null ? (goal-latest.t<=0 ? 'Nått!' : fmtHP(goal-latest.t)) : '–', 'kvar till mål', 'time'),
       tile(String(withT.length), 'helprov'),
       tile(String(errs.length - unclass), 'klassade fel'),
-      tile(String(unclass), 'fel utan feltyp', unclass ? 'warn' : '')),
+      tile(String(unclass), 'fel utan orsak', unclass ? 'warn' : '')),
     el('h3',{class:'sub'}, 'Resultat över tid'), lineChart(rows, goal));
 
   // 3. Förslag på helprovsrad när alla inlästa pass från ett provtillfälle är gjorda i appen
@@ -3251,14 +3563,14 @@ function renderProgress(){
 
   // 4. Delprov: träffsäkerhet och feltyper
   const stats = CODES.map(sec=>{ const r = log.filter(x=>x.sec===sec), e = errs.filter(x=>x.sec===sec);
-    return {sec, c:r.reduce((a,x)=>a+x.c,0), n:r.reduce((a,x)=>a+x.n,0), passes:r.length, ft:FTYPES.map(f=>e.filter(x=>x.rec.ftype===f).length)}; });
-  const tot = stats.reduce((a,s)=>({c:a.c+s.c, n:a.n+s.n, passes:a.passes+s.passes, ft:a.ft.map((v,i)=>v+s.ft[i])}), {c:0,n:0,passes:0,ft:FTYPES.map(()=>0)});
+    return {sec, c:r.reduce((a,x)=>a+x.c,0), n:r.reduce((a,x)=>a+x.n,0), passes:r.length, ft:topCause(e)}; });
+  const tot = stats.reduce((a,s)=>({c:a.c+s.c, n:a.n+s.n, passes:a.passes+s.passes}), {c:0,n:0,passes:0}); tot.ft = topCause(errs);
   const pctCell = (c,n) => n ? el('td',{class:'n'}, el('span',{class:'pbar'}, el('i',{style:`width:${Math.round(100*c/n)}%`})), ` ${Math.round(100*c/n)} %`) : el('td',{class:'n'},'–');
   const secTable = el('section',{class:'panel'}, el('h2',{}, 'Delprov – träffsäkerhet och fel'),
     el('div',{class:'tbl-wrap'}, el('table',{class:'log'},
-      el('thead',{}, el('tr',{}, ['Delprov','Rätt','Frågor','% rätt','Pass', ...FTYPES].map((h,i)=>el('th',{class:i?'n':''}, h)))),
+      el('thead',{}, el('tr',{}, ['Delprov','Rätt','Frågor','% rätt','Pass','Vanligaste orsak'].map((h,i)=>el('th',{class:i&&i<5?'n':''}, h)))),
       el('tbody',{}, [...stats, Object.assign({sec:'Totalt'}, tot)].map(s=>el('tr',{class:s.sec==='Totalt'?'total':''},
-        el('td',{}, s.sec), el('td',{class:'n'}, s.c), el('td',{class:'n'}, s.n), pctCell(s.c,s.n), el('td',{class:'n'}, s.passes), s.ft.map(v=>el('td',{class:'n'}, v))))))),
+        el('td',{}, s.sec), el('td',{class:'n'}, s.c), el('td',{class:'n'}, s.n), pctCell(s.c,s.n), el('td',{class:'n'}, s.passes), el('td',{}, s.ft)))))),
     el('h3',{class:'sub'}, '% rätt per delprov'), barChart(stats));
 
   // 4b. Ämnen: träffsäkerhet och tid per ämne, svagast först
@@ -3327,24 +3639,25 @@ function renderProgress(){
   // 7. Fellogg
   const list = frState.errFilter==='unclass' ? errs.filter(x=>!x.rec.ftype) : errs;
   const ff = {}; const ffld = (k, label, attrs) => el('label',{}, label, ff[k] = inp(attrs));
-  ff.sec = el('select',{class:'fin'}, CODES.map(c=>el('option',{value:c}, c)));
-  ff.ftype = el('select',{class:'fin'}, el('option',{value:''},'Välj…'), FTYPES.map(f=>el('option',{value:f}, f)));
+  const ftOpts = sec => [el('option',{value:''},'Välj…'), ...ftypesFor(sec).map(f=>el('option',{value:f}, f))];
+  ff.sec = el('select',{class:'fin',onchange:()=>put(ff.ftype, ftOpts(ff.sec.value))}, CODES.map(c=>el('option',{value:c}, c)));
+  ff.ftype = el('select',{class:'fin'}, ftOpts(CODES[0]));
   const errForm = el('form',{class:'fform',onsubmit:e=>{ e.preventDefault();
       (P.errs ||= []).push({id:uid(), d:ff.date.value ? ff.date.value+'T12:00:00' : new Date().toISOString(), exam:ff.exam.value.trim(), pass:ff.pass.value.trim(), n:ff.n.value.trim(), sec:ff.sec.value, ftype:ff.ftype.value||null, what:ff.what.value.trim(), lesson:ff.lesson.value.trim()}); save(); }},
     ffld('date','Datum',{type:'date',value:isoDay()}), ffld('exam','Prov',{placeholder:'t.ex. HT2024'}), ffld('pass','Provpass',{placeholder:'t.ex. 2'}), ffld('n','Uppgift',{placeholder:'t.ex. 17'}),
-    el('label',{}, 'Delprov', ff.sec), el('label',{}, 'Feltyp', ff.ftype),
+    el('label',{}, 'Delprov', ff.sec), el('label',{}, 'Orsak', ff.ftype),
     el('label',{class:'wide'}, 'Vad gick fel', ff.what = inp({placeholder:'t.ex. missade att x kunde vara negativt'})),
-    el('label',{class:'wide'}, 'Lärdom / regel att komma ihåg', ff.lesson = inp({placeholder:'t.ex. kolla alltid tecken i NOG'})),
+    el('label',{class:'wide'}, 'Insikt / regel att komma ihåg', ff.lesson = inp({placeholder:'t.ex. kolla alltid tecken i NOG'})),
     el('div',{class:'row wide'}, el('button',{class:'btn primary small',type:'submit'}, 'Lägg till fel')));
   const errSec = el('section',{class:'panel'}, el('h2',{}, 'Fellogg'),
-    el('p',{class:'note'}, 'Alla fel du gör i appen hamnar här. Ange feltyp, så syns mönstren i tabellen ovan. Appen föreslår en feltyp utifrån tiden: ett snabbt fel blir Slarvfel, ett långsamt Kunskapslucka och ett överhoppat Tidsbrist/gissning.'),
-    el('div',{class:'focusseg'}, ['all','unclass'].map(f=>el('button',{type:'button',class:frState.errFilter===f?'on':'',onclick:()=>{ frState.errFilter=f; renderProgress(); }}, f==='all' ? `Alla (${errs.length})` : `Utan feltyp (${unclass})`))),
+    el('p',{class:'note'}, 'Alla fel du gör i appen hamnar här, även rätta svar som tog mer än 1,5 gånger tidsbudgeten och uppgifter du markerade när du fastnade. Ange orsak, så syns mönstren i tabellen ovan. Orsakerna skiljer sig mellan kvant, LÄS/ELF och MEK. I kvant föreslår appen en orsak utifrån tiden: ett snabbt fel blir Slarv, ett långsamt Begrepp och ett överhoppat Tid.'),
+    el('div',{class:'focusseg'}, ['all','unclass'].map(f=>el('button',{type:'button',class:frState.errFilter===f?'on':'',onclick:()=>{ frState.errFilter=f; renderProgress(); }}, f==='all' ? `Alla (${errs.length})` : `Utan orsak (${unclass})`))),
     list.length ? el('div',{class:'errlist'}, list.slice(0,60).map(x=>el('div',{class:'erritem'},
       el('div',{class:'row'}, el('span',{class:'chip '+SEC[x.sec].part}, x.sec), el('strong',{}, x.where), el('span',{class:'note'}, fmtDay(x.d)),
         x.src==='own' ? el('span',{class:'tag norm'},'Egen') : null,
         x.src==='own' ? el('button',{class:'link danger',type:'button',onclick:()=>{ if (!confirm('Ta bort felet?')) return; P.errs = P.errs.filter(e=>e.id!==x.rec.id); save(); }}, 'Ta bort') : null),
       errEditor(x.rec, ()=>renderProgress()))))
-      : el('p',{class:'empty'}, frState.errFilter==='unclass' ? 'Alla fel har en feltyp.' : 'Inga fel loggade än.'),
+      : el('p',{class:'empty'}, frState.errFilter==='unclass' ? 'Alla fel har en orsak.' : 'Inga fel loggade än.'),
     list.length>60 ? el('p',{class:'note'}, `Visar de 60 senaste av ${list.length}. Alla finns med i exporten.`) : null,
     el('h3',{class:'sub'}, 'Lägg till fel för hand'), errForm);
 
@@ -3356,7 +3669,7 @@ function renderProgress(){
       el('button',{class:'btn small',type:'button',onclick:()=>exportCsv('fellogg')}, 'Fellogg (CSV)')));
 
   const y = window.scrollY;
-  put(app, el('div',{class:'frpage'}, seed, overview, suggest, secTable, weakPanel(), topicSec, taskLogSection(), examSec, logSec, errSec, exp));
+  put(app, el('div',{class:'frpage'}, checksPanel(), overview, suggest, secTable, weakPanel(), topicSec, taskLogSection(), examSec, logSec, errSec, exp));
   window.scrollTo(0, y);
 }
 // ================= Uppgiftslogg: färg per uppgift + repetition med mellanrum =================
@@ -3390,13 +3703,15 @@ function tasks(){
   return P.tasks;
 }
 const needsWork = t => !!t && (t.need ?? t.st!=='green');
-const taskDue = t => t?.fs ? SR.effDue(t.fs) : 0;
+// Omförsök enligt studieplanen: första efter 3 dagar, nästa efter 10 dagar (i simuleringen 2 och 4 dagar)
+const retrySteps = () => ['sim','ned'].includes(curPhase()?.id) ? [2,4] : [3,10];
+const taskDue = t => { if (!t) return 0; const [a,b] = retrySteps(), d = new Date(t.last||0); d.setHours(0,0,0,0); d.setDate(d.getDate() + ((t.ok2||0) >= 1 ? b : a)); return d.getTime(); };
 // Längsta repetitionsintervall: ca 15 % av dagarna kvar till provet (minst 1 dag). Utan provdatum: 365.
 const CAP_SHARE = 0.15;
 const capDays = () => { const d = daysLeft(); return d==null || d<=0 ? 365 : Math.max(1, Math.round(d*CAP_SHARE)); };
 SR.setCap(capDays);
 function logTask(r, now){
-  const T = tasks(), key = r.tk+'|'+r.n, ok = r.status==='ok', pace = SEC[r.sec].pace*1000;
+  const T = tasks(), key = r.tk+'|'+r.n, ok = r.status==='ok' && !r.stuck, pace = r.sec==='MEK' ? Infinity : SEC[r.sec].pace*1000;
   const st = taskColor(ok, r.ms, pace);
   const g = !ok ? 1 : r.ms > SLOW*pace ? 2 : r.ms < 0.5*pace ? 4 : 3;   // Igen / Svårt / Lätt / Bra
   const t = T[key] || (T[key] = {tk:r.tk, n:r.n, sec:r.sec, tries:0, hist:[], fs:null, need:false, ok2:0});
@@ -3404,12 +3719,14 @@ function logTask(r, now){
   t.hist = [...(t.hist||[]), {d:now, c:st, ms:r.ms}].slice(-10);
   if (st!=='green'){ t.need = true; t.ok2 = 0; }
   else if (t.need){ t.ok2 = greensSinceMiss(t.hist); if (t.ok2 >= CLEAR_AFTER) t.need = false; }
-  try{ t.fs = SR.schedule(t.fs, g, now, 0.9); }catch(e){}
 }
 const AREAS = [['Matematik',['XYZ','KVA','NOG','DTK']], ['Svenska',['ORD','LÄS','MEK']], ['Engelska',['ELF']]];
 // ---------- Reserverade prov: sparas orörda till fullständiga simuleringar ----------
-const isReserved = tk => !!(P.reserved||{})[tk];
-function setReserved(tk, on){ P.reserved ||= {}; if (on) P.reserved[tk] = true; else delete P.reserved[tk]; store.save(); }
+// Studieplanen: alla pass från 2023 och framåt sparas automatiskt orörda till simuleringen (1 mars).
+// Knappen Reservera/Sluta reservera sparar ett eget val som gäller före den automatiska regeln.
+const AUTO_RES_UNTIL = '2027-03-01';
+const isReserved = tk => { const r = (P.reserved||{})[tk]; if (r!=null) return !!r; return testYear(tk) >= 2023 && isoDay() < AUTO_RES_UNTIL; };
+function setReserved(tk, on){ P.reserved ||= {}; P.reserved[tk] = !!on; store.save(); }
 // alla uppgifter i ett delprov som har facit. Reserverade prov tas bara med om withReserved är satt.
 function availableItems(sec, withReserved=false){
   const out = [];
@@ -3491,18 +3808,18 @@ function pickItems(sec, mode, n){
     list = pool.filter(i=>needsWork(T[key(i)])).sort((a,b)=>taskDue(T[key(a)]) - taskDue(T[key(b)]));
   } else {
     // nya: aldrig gjorda först (slumpade), sedan de du gjort minst antal gånger
-    const unseen = shuffle(pool.filter(i=>!T[key(i)])), seen = pool.filter(i=>T[key(i)]).sort((a,b)=>(T[key(a)].tries-T[key(b)].tries) || (T[key(a)].last-T[key(b)].last));
+    const unseen = phaseFirst(shuffle(pool.filter(i=>!T[key(i)]))), seen = pool.filter(i=>T[key(i)]).sort((a,b)=>(T[key(a)].tries-T[key(b)].tries) || (T[key(a)].last-T[key(b)].last));
     list = [...unseen, ...seen];
   }
   // samma provhäfte och ordning i följd, så att uppgifter som delar text (LÄS, DTK) hamnar efter varandra
   return list.slice(0, n).sort((a,b)=> a.tk===b.tk ? a.n-b.n : a.tk.localeCompare(b.tk));
 }
-function startRT(sec, mode, n, instant){
+function startRT(sec, mode, n, instant, ms){
   const items = pickItems(sec, mode, n);
   if (!items.length){ toast(mode==='err' ? 'Inga tidigare fel att träna på i '+sec+'.' : 'Inga uppgifter med facit i '+sec+'.'); return; }
   const plan = items.reduce((a,i)=>a+SEC[i.sec].pace*1000, 0);
   tab==='rt' || setTab('rt');
-  startSession(items, `Riktad träning · ${sec}`+(mode==='err' ? ' · tidigare fel' : ''), {rt:{sec, mode, n, instant}, sec, deadline: Date.now()+plan});
+  startSession(items, `Riktad träning · ${sec}`+(mode==='err' ? ' · tidigare fel' : ''), {rt:{sec, mode, n, instant, ms}, sec, deadline: Date.now()+(ms||plan)});
 }
 // ================= Ämnesstatistik, blandad träning och ämnesträning =================
 const DAYMS = 86400000;
@@ -3547,23 +3864,23 @@ function interleave(items){
   }
   return out;
 }
-function mixPool(){ return MIX_SECS.flatMap(s=>availableItems(s)); }
-function pickMix(n){
-  const T = tasks(), key = i => i.tk+'|'+i.n, W = topicWeights(), pool = mixPool();
+function mixPool(secs=MIX_SECS){ return secs.flatMap(s=>availableItems(s)); }
+function pickMix(n, secs){
+  const T = tasks(), key = i => i.tk+'|'+i.n, W = topicWeights(), pool = mixPool(secs);
   const weight = i => { const c = topicOf(i.tk, i.n); return c ? (W[c] ?? 1.2) : 1; };
   // viktad dragning utan återläggning: nyckel = slump^(1/vikt)
   const draw = list => list.map(i=>({i, r:Math.pow(Math.random(), 1/weight(i))})).sort((a,b)=>b.r-a.r).map(x=>x.i);
-  const unseen = draw(pool.filter(i=>!T[key(i)]));
+  const unseen = phaseFirst(draw(pool.filter(i=>!T[key(i)])));
   const seen = pool.filter(i=>T[key(i)] && !needsWork(T[key(i)])).sort((a,b)=>(T[key(a)].tries-T[key(b)].tries) || (T[key(a)].last-T[key(b)].last));
   const errs = pool.filter(i=>needsWork(T[key(i)]));
   return interleave([...unseen, ...seen, ...errs].slice(0, n));
 }
-function startMix(n){
-  const items = pickMix(n);
+function startMix(n, o={}){
+  const secs = o.secs || MIX_SECS, items = pickMix(n, secs);
   if (!items.length){ toast('Det finns inga XYZ-, KVA- eller NOG-uppgifter med facit att blanda. Läs in prov först.'); return; }
   const plan = items.reduce((a,i)=>a+SEC[i.sec].pace*1000, 0);
   tab==='rt' || setTab('rt');
-  startSession(items, 'Blandad träning · XYZ, KVA och NOG', {rt:{sec:'MIX', mode:'mix', mix:true, n, instant:false}, sec:'MIX', deadline: Date.now()+plan});
+  startSession(items, 'Blandad träning · '+secs.join(', ').replace(/, ([^,]+)$/,' och $1'), {rt:{sec:'MIX', mode:'mix', mix:true, n, instant:false, secs, ms:o.ms}, sec:'MIX', deadline: Date.now()+(o.ms||plan)});
 }
 // Felbanken: alla kvantfel som förfaller idag (även ur reserverade prov), från noll och med tid
 const KVANT_SECS = ['XYZ','KVA','NOG','DTK'];
@@ -3580,19 +3897,25 @@ function startDue(n=30){
   startSession(interleave(items), 'Felbanken', {rt:{sec:'MIX', mode:'due', mix:true, due:true, n, instant:false}, sec:'MIX', deadline: Date.now()+plan});
 }
 // Ämnesträning: uppgifter ur ett ämne. Facit och förklaring visas direkt, eftersom det är inlärning av ett svagt ämne.
-function topicPool(code, withReserved=false){ return ['XYZ','KVA','NOG','DTK'].flatMap(s=>availableItems(s, withReserved)).filter(i=>topicOf(i.tk, i.n)===code); }
-function startTopic(code, n=8){
+function topicPool(code, withReserved=false){ const cs = [].concat(code); return ['XYZ','KVA','NOG','DTK'].flatMap(s=>availableItems(s, withReserved)).filter(i=>cs.includes(topicOf(i.tk, i.n))); }
+// code kan vara en kod eller en lista (t.ex. grundfasens 'Bråk och procent')
+function startTopic(code, n=8, name){
+  name ||= [].concat(code).map(topicName).join(' och ');
   const T = tasks(), key = i => i.tk+'|'+i.n;
   const errs = topicPool(code, true).filter(i=>needsWork(T[key(i)])).sort((a,b)=>taskDue(T[key(a)])-taskDue(T[key(b)]));
   const pool = topicPool(code);
-  const unseen = shuffle(pool.filter(i=>!T[key(i)]));
+  const unseen = phaseFirst(shuffle(pool.filter(i=>!T[key(i)])));
   const seen = pool.filter(i=>T[key(i)] && !needsWork(T[key(i)])).sort((a,b)=>(T[key(a)].tries-T[key(b)].tries) || (T[key(a)].last-T[key(b)].last));
   // först de fel som är på väg att glömmas, sedan nya uppgifter, sist de du gjort minst
   const items = [...errs.slice(0, Math.ceil(n/2)), ...unseen, ...seen, ...errs.slice(Math.ceil(n/2))].slice(0, n);
-  if (!items.length){ toast('Det finns inga uppgifter med facit i ämnet '+topicName(code)+'.'); return; }
+  if (!items.length){
+    // äldre pass saknar ämnestagg än: träna XYZ i stället
+    toast('Inga uppgifter med ämnestagg i '+name+' att träna på än (äldre pass saknar taggar). Du får XYZ-uppgifter i stället.');
+    return startRT('XYZ','new',n,true);
+  }
   const plan = items.reduce((a,i)=>a+SEC[i.sec].pace*1000, 0);
   tab==='rt' || setTab('rt');
-  startSession(items, 'Ämnesträning · '+topicName(code), {rt:{sec:'TOPIC', mode:'topic', topic:code, n, instant:true}, sec:'TOPIC', deadline: Date.now()+plan});
+  startSession(items, 'Ämnesträning · '+name, {rt:{sec:'TOPIC', mode:'topic', topic:code, topicName:name, n, instant:true}, sec:'TOPIC', deadline: Date.now()+plan});
 }
 const fmtN1 = x => (Math.round(x*10)/10).toLocaleString('sv-SE');
 const fmtPct = x =>x==null || !isFinite(x) ? '–' : Math.round(x*100)+' %';
@@ -3662,7 +3985,7 @@ function miniClock(s, left, sec){
   const hidden = !!s.rt.hideClock;
   return el('button',{type:'button',class:'clock mini'+(left<0?' over':'')+(hidden?' hid':''),id:'clock',title:hidden?'Visa tiden':'Dölj tiden',onclick:()=>{ s.rt.hideClock = !hidden; renderSide(); }},
     el('span',{class:'label'}, hidden ? 'Tid (dold)' : 'Tid kvar'), el('span',{class:'big'}, left>=0 ? fmtTime(left) : '+'+fmtTime(-left)),
-    el('span',{class:'pace'}, `≈ ${sec.pace} s per uppgift`));
+    el('span',{class:'pace'}, s.items.every(i=>i.sec==='MEK') ? 'tiden gäller hela delen' : `≈ ${sec.pace} s per uppgift`));
 }
 function instantVerdict(s, it){
   const ok = s.chosen[s.cur]===it.answer, ms = s.times[s.cur]||0, pace = SEC[it.sec].pace*1000, c = taskColor(ok, ms, pace);
@@ -3679,10 +4002,11 @@ function cpResult(r){
   const row = m => { const t = r.cp[m.n], ok = t!=null && t<=m.at;
     return el('tr',{}, el('td',{}, `${m.done} klart`), el('td',{class:'n'}, fmtTime(m.at)), el('td',{class:'n'}, t==null ? 'inte nått' : fmtTime(t)),
       el('td',{}, el('span',{class:'tag '+(ok?'ok':'bad')}, ok ? 'I tid' : t==null ? 'Missad' : 'Sent'))); };
-  const late = CHECKPOINTS.filter(m=>r.cp[m.n]==null || r.cp[m.n]>m.at);
+  const list = r.cpList || CHECKPOINTS.k;
+  const late = list.filter(m=>r.cp[m.n]==null || r.cp[m.n]>m.at);
   return el('section',{class:'panel'}, el('h3',{}, 'Kontrollpunkter'),
-    el('div',{class:'tbl-wrap'}, el('table',{class:'log'}, el('thead',{}, el('tr',{}, el('th',{},'Kontrollpunkt'), el('th',{class:'n'},'Mål'), el('th',{class:'n'},'Du nådde'), el('th',{},''))), el('tbody',{}, CHECKPOINTS.map(row)))),
-    el('p',{class:'note'}, late.length ? 'Tid som går över i XYZ och KVA tas från DTK, som har mest tid per uppgift. Träna att gissa och markera efter dubbla riktmärket.' : 'Bra tempo: du låg i fas vid båda kontrollpunkterna.'),
+    el('div',{class:'tbl-wrap'}, el('table',{class:'log'}, el('thead',{}, el('tr',{}, el('th',{},'Kontrollpunkt'), el('th',{class:'n'},'Mål'), el('th',{class:'n'},'Du nådde'), el('th',{},''))), el('tbody',{}, list.map(row)))),
+    el('p',{class:'note'}, late.length ? (list===CHECKPOINTS.v ? 'Tid som går över i ORD och MEK tas från LÄS och ELF, som behöver sina 22 minuter var.' : 'Tid som går över i XYZ och KVA tas från DTK, som har mest tid per uppgift. Markera och gå vidare när du fastnar (XYZ efter 90 s).') : 'Bra tempo: du låg i fas vid alla kontrollpunkter.'),
     r.flagged ? el('p',{class:'note'}, `Du markerade ${r.flagged} uppgifter under passet.`) : null);
 }
 function timePanel(rows){
@@ -3707,7 +4031,7 @@ function taskLogSection(){
   const bad = all.filter(needsWork).sort((a,b)=>taskDue(a)-taskDue(b));
   const perSec = CODES.map(sec=>({sec, ...secStats(sec)})).filter(s=>s.green+s.orange+s.red);
   return el('section',{class:'panel'}, el('h2',{}, 'Uppgiftslogg'),
-    el('p',{class:'note'}, `Varje uppgift du gjort, med färg efter senaste försöket. Uppgifter som blivit fel eller tagit för lång tid tränar du under Riktad träning → "Träna på tidigare fel". De kommer tillbaka med repetition med mellanrum tills du har klarat dem i tid ${CLEAR_AFTER} gånger, på olika dagar.`),
+    el('p',{class:'note'}, `Varje uppgift du gjort, med färg efter senaste försöket. Uppgifter som blivit fel eller tagit för lång tid tränar du under Riktad träning → "Träna på tidigare fel". De kommer tillbaka efter ${retrySteps()[0]} dagar och sedan efter ${retrySteps()[1]} dagar, tills du har klarat dem i tid ${CLEAR_AFTER} gånger, på olika dagar.`),
     perSec.length ? el('div',{class:'tasksecs'}, perSec.map(s=>el('button',{type:'button',class:'fchip',onclick:()=>{ rtPage = {sec:s.sec, mode:s.orange+s.red ? 'err' : 'new'}; setTab('rt'); }}, el('strong',{}, s.sec+' '), dots(s)))) : el('p',{class:'empty'}, 'Inga uppgifter loggade än.'),
     bad.length ? el('div',{class:'tbl-wrap'}, el('table',{class:'log'},
       el('thead',{}, el('tr',{}, ['','Uppgift','Delprov','Ämne','Senaste tid','Försök','Rätt i tid','Repetera'].map((h,i)=>el('th',{class:i>=4?'n':''}, h)))),
@@ -3719,7 +4043,7 @@ function taskLogSection(){
         el('td',{class:'n'}, t.ms!=null ? `${fmtTime(t.ms)} / ${fmtTime(SEC[t.sec].pace*1000)}` : '–'),
         el('td',{class:'n'}, t.tries),
         el('td',{class:'n'}, `${t.ok2||0} av ${CLEAR_AFTER}`),
-        el('td',{class:'n'}, !t.fs || due<=now ? 'nu' : due < new Date().setHours(24,0,0,0) ? 'idag' : fmtDay(due))); })))) : null,
+        el('td',{class:'n'}, due<=now ? 'nu' : due < new Date().setHours(24,0,0,0) ? 'idag' : fmtDay(due))); })))) : null,
     bad.length>40 ? el('p',{class:'note'}, `Visar 40 av ${bad.length}.`) : null);
 }
 function leastPractised(tests, c){
@@ -3730,7 +4054,7 @@ function leastPractised(tests, c){
 function startPass(t){
   if (!t.facit) toast('Facit saknas för det här passet. Du kan göra det, men det kan inte rättas.');
   startSession(itemsFor(t), `${examShort(t.date)} · provpass ${t.pass}`);
-  if (session){ session.tk = t.key; if (t.kind==='k'){ session.cp = {reach:{}, warned:{}}; renderSide(); } }
+  if (session){ session.tk = t.key; session.kind = t.kind; session.cp = {list:CHECKPOINTS[t.kind==='v'?'v':'k'], reach:{}, warned:{}}; renderSide(); }
 }
 function startSec(t, c){
   if (!t.facit) toast('Facit saknas för det här passet. Du kan göra det, men det kan inte rättas.');
@@ -3796,9 +4120,11 @@ function renderSide(){
       const fbc = locked && it.answer ? (L===it.answer ? ' right' : mine ? ' wrong' : '') : '';
       return el('button',{type:'button',class:'bub'+(mine?' on':'')+fbc,disabled:!!locked,'aria-pressed':mine?'true':'false',onclick:()=>pick(L)}, L); })),
     s.lock?.[s.cur] && it.answer ? instantVerdict(s, it) : null,
-    el('span',{class:'qtime',id:'qtime'}, 'Tid på uppgiften: '+fmtTime((s.times[s.cur]||0)+(Date.now()-s.last))),
+    // MEK: ingen tid per uppgift (stressar), bara tiden för hela delen
+    it.sec!=='MEK' ? el('span',{class:'qtime',id:'qtime'}, 'Tid på uppgiften: '+fmtTime((s.times[s.cur]||0)+(Date.now()-s.last))) : null,
     overBudget(s) ? guessBox(s) : null,
-    !s.rt?.instant ? el('button',{class:'link',type:'button','aria-pressed':s.flag?.[s.cur]?'true':'false',onclick:()=>{ (s.flag ||= {})[s.cur] = !s.flag[s.cur]; renderSide(); }}, s.flag?.[s.cur] ? '⚑ Markerad · ta bort markeringen' : 'Markera uppgiften') : null,
+    s.stuck?.[s.cur] ? el('p',{class:'note'}, 'Markerad efter att du fastnat: räknas inte som rätt och hamnar i felbanken som "tid".') : null,
+    !s.rt?.instant ? el('button',{class:'link',type:'button','aria-pressed':s.flag?.[s.cur]?'true':'false',onclick:()=>{ (s.flag ||= {})[s.cur] = !s.flag[s.cur]; if (!s.flag[s.cur]) delete s.stuck?.[s.cur]; renderSide(); }}, s.flag?.[s.cur] ? '⚑ Markerad · ta bort markeringen' : 'Markera uppgiften') : null,
     el('div',{class:'row'},
       el('button',{class:'btn ghost small',type:'button',disabled:s.cur===0,onclick:()=>goTo(s.cur-1)},'Föregående'),
       el('button',{class:'btn primary small',type:'button',disabled:s.cur===s.items.length-1,onclick:()=>goTo(s.cur+1)},'Nästa')),
@@ -3830,7 +4156,7 @@ function renderResult(){
   let filter = 'wrong';
   const list = el('div',{class:'items'});
   const drawList = () => {
-    const rows = r.rows.filter(x=> filter==='all' ? true : filter==='wrong' ? (x.status==='bad'||x.status==='blank') : x.status==='ok');
+    const rows = r.rows.filter(x=> filter==='all' ? true : filter==='wrong' ? (x.status==='bad'||x.status==='blank'||x.stuck) : x.status==='ok' && !x.stuck);
     put(list, ...rows.map(itemCard));
     if (!rows.length) list.append(el('p',{class:'empty'}, filter==='wrong' ? 'Inga fel att visa.' : 'Inget att visa.'));
   };
@@ -3841,9 +4167,10 @@ function renderResult(){
         el('span',{class:'label'}, r.label),
         el('div',{class:'score mono'}, String(r.correct), el('small',{},` / ${r.graded}`)),
         el('p',{}, r.graded ? `${pct(r.correct,r.graded)} % rätt. Tid: ${fmtTime(r.used)} av ${r.rt ? fmtTime(r.plan) : '55:00'}.` : 'Inga uppgifter kunde rättas.'),
+        r.stuck ? el('p',{class:'note'}, r.correctG > r.correct ? `Med gissningar: ${r.correctG} av ${r.graded}. ${r.stuck} markerade uppgifter räknas inte som rätt i träningen.` : `${r.stuck} markerade uppgifter räknas inte som rätt och ligger i felbanken.`) : null,
         r.nofacit.length ? el('p',{class:'chip missing'}, `Facit saknas för ${r.nofacit.length} uppgifter (${r.nofacit.map(x=>x.sec+' '+x.n).join(', ')}). De har inte rättats.`) : null,
         el('p',{class:'note'}, 'Alla fel och obesvarade uppgifter är sparade under "Sparade fel".'),
-        el('div',{class:'row'}, r.rt ? [el('button',{class:'btn primary',type:'button',onclick:()=> r.rt.due ? startDue(r.rt.n) : r.rt.mix ? startMix(r.rt.n) : r.rt.topic ? startTopic(r.rt.topic, r.rt.n) : startRT(r.rt.sec, r.rt.mode, r.rt.n, r.rt.instant)},'Ny omgång'),
+        el('div',{class:'row'}, r.rt ? [el('button',{class:'btn primary',type:'button',onclick:()=> r.rt.due ? startDue(r.rt.n) : r.rt.mix ? startMix(r.rt.n, {secs:r.rt.secs, ms:r.rt.ms}) : r.rt.topic ? startTopic(r.rt.topic, r.rt.n, r.rt.topicName) : startRT(r.rt.sec, r.rt.mode, r.rt.n, r.rt.instant, r.rt.ms)},'Ny omgång'),
           el('button',{class:'btn ghost',type:'button',onclick:()=>{ if (r.rt.mix || r.rt.topic) rtPage = {sec:null, mode:'new'}; view='home'; render(); }}, r.rt.mix || r.rt.topic ? 'Tillbaka till Riktad träning' : `Tillbaka till ${r.rt.sec}`)] : el('button',{class:'btn primary',type:'button',onclick:()=>{view='home';render();}},'Till startsidan'))),
       el('div',{class:'panel'}, el('h3',{},'Per delprov'),
         el('div',{class:'tbl-wrap'}, el('table',{class:'log'},
