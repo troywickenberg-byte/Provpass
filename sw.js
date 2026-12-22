@@ -1,10 +1,10 @@
 // Provpass HP service worker: cachar appens filer så att den fungerar offline.
 // Höj VERSION när du publicerar en ny version, så hämtas filerna på nytt.
-const VERSION = 'provpass-v16';
+const VERSION = 'provpass-v18';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
   './vendor/pdf.min.js', './vendor/pdf.worker.min.js',
-  './forklaringar.js', './amnen.js',
+  './forklaringar.js', './amnen.js', './huvudrakning.js',
   './fonts/fonts.css',
   './fonts/f1.woff2',
   './fonts/f10.woff2',
